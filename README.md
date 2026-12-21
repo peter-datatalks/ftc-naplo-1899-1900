@@ -4,6 +4,8 @@ Kétnyelvű (magyar/angol) böngészős történelmi játék a Ferencvárosi Tor
 
 A bilingual (Hungarian/English) browser history game about the first two years of Ferencvárosi Torna Club, based on the Fradi Museum's *New FTC Diary* series.
 
+**▶ Játék / Play:** https://peter-datatalks.github.io/ftc-naplo-1899-1900/
+
 ## Felvonások / Acts
 
 - **I. felvonás – 1899: Az alapítók / The Founders** – from a rag ball on a vacant lot to the founding meeting, the first members and the first ground on Soroksári út.
@@ -32,4 +34,4 @@ python3 -m http.server 8000
 
 ## Megjegyzés / Note
 
-The dialogue and choices are fiction made for the game. The "What really happened?" panels follow the museum's diaries and the period newspapers they cite. The illustrations are drawn for the game and are not archive images.
+The dialogue and choices are fiction made for the game. The "What really happened?" panels follow the museum's diaries and the period newspapers they cite. The illustrations are drawn for the game and are not archive images. The round "F·T·C" seal is a period-style stamp drawn for the game, not the club's official crest.

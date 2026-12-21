@@ -20,6 +20,13 @@
   const u = k => UI[lang][k] ?? UI.hu[k] ?? k;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const bi = (hu, en) => ({ hu, en });
+  // Bends a shot from the attacking half toward the goal centre, so a touch near goal is usually on target.
+  const assist = (nx, ny, bx, by, gx, gy, from, share = 0.6) => {
+    if (bx < from) return [nx, ny];
+    const dx = gx - bx, dy = gy - by, d = Math.hypot(dx, dy) || 1;
+    let ax = nx * (1 - share) + dx / d * share, ay = ny * (1 - share) + dy / d * share;
+    const m = Math.hypot(ax, ay) || 1; return [ax / m, ay / m];
+  };
   const TOTAL = ACTS.reduce((n, a) => n + a.scenes.length, 0);
   const act = () => ACTS[S.act] || ACTS[0];
   const scenes = () => act().scenes;
@@ -51,7 +58,7 @@
 
   // ── Header ────────────────────────────────────────────────
   function renderHeader() {
-    $('#brand').innerHTML = `<span class="brand-mark">✦</span> ${esc(u('gameTitle'))}`;
+    $('#brand').innerHTML = `<span class="brand-seal" aria-hidden="true">${ART.emblem('')}</span> ${esc(u('gameTitle'))}`;
     $('#langBtn').textContent = u('lang');
     const ab = $('#archiveBtn');
     ab.textContent = `${u('archive')} · ${S.cards.length}/${TOTAL}`;
@@ -96,6 +103,7 @@
   function renderTitle() {
     $('#page').innerHTML = `
       <section class="cover">
+        <div class="cover-seal">${ART.emblem(esc(u('sealAlt')))}</div>
         <div class="cover-kicker">${esc(u('kicker'))}</div>
         <h1>${esc(u('gameTitle'))}</h1>
         <div class="cover-sub">${esc(u('subtitle'))}</div>
@@ -155,6 +163,7 @@
         <aside class="reveal">
           <div class="reveal-kicker">${esc(u('reveal'))}</div>
           <div class="clip">
+            ${ART.has(sc.id) ? `<figure class="keepsake">${ART.keepsake(sc.id, esc(`${u('illustration')}: ${t(sc.card)}`))}<figcaption>${esc(u('illustration'))}</figcaption></figure>` : ''}
             <h3>${T(sc.card)}</h3>
             <p>${T(sc.reveal.text)}</p>
             ${sourcesHTML(sc.reveal.sources)}
@@ -190,6 +199,7 @@
     const found = a.scenes.filter(sc => S.cards.includes(sc.id)).length;
     $('#page').innerHTML = `
       <section class="cover end">
+        <div class="cover-seal small">${ART.emblem(esc(u('sealAlt')))}</div>
         <div class="cover-kicker">${T(a.num)} · ${a.year}</div>
         <h1 class="smaller">${T(e.title)}</h1>
         <div class="ribbon" aria-hidden="true"><i></i><i></i></div>
@@ -221,7 +231,7 @@
         <div class="modal-head"><h2>${esc(u('archive'))}</h2><button class="btn ghost small" id="closeArch" type="button">${esc(u('close'))}</button></div>
         ${ACTS.map(a => `<h3 class="arch-act">${T(a.num)} · ${a.year} · ${T(a.title)}</h3>
         <ol class="cards">${a.scenes.map(sc => S.cards.includes(sc.id)
-          ? `<li class="card"><div class="date">${T(sc.date)}</div><h3>${T(sc.card)}</h3><p>${T(sc.reveal.text)}</p>${sourcesHTML(sc.reveal.sources)}</li>`
+          ? `<li class="card"><div class="thumb" aria-hidden="true">${ART.scene(sc.id, '')}</div><div class="date">${T(sc.date)}</div><h3>${T(sc.card)}</h3><p>${T(sc.reveal.text)}</p>${sourcesHTML(sc.reveal.sources)}</li>`
           : `<li class="card locked"><div class="date">${T(sc.date)}</div><h3>· · ·</h3><p>${esc(u('locked'))}</p></li>`).join('')}
         </ol>`).join('')}
       </div>`;
@@ -291,12 +301,13 @@
       <div class="canvas-wrap"><canvas id="kc" width="640" height="360" role="img" aria-label="${lang === 'hu' ? 'Rongylabda a grundon' : 'Rag ball on the lot'}"></canvas></div>
       <div class="row center"><button class="btn" id="kgo" type="button">${esc(u('start'))}</button><button class="btn ghost" id="kskip" type="button">${esc(u('skip'))}</button></div>`;
     const cv = $('#kc', el), ctx = cv.getContext('2d');
-    const W = 640, H = 360, GX = 606, GY1 = 148, GY2 = 214, DUR = 40, TOP = 48;
+    const W = 640, H = 360, GX = 606, GY1 = 138, GY2 = 224, DUR = 40, TOP = 48;
     let P, B, K = { x: 598, y: 181 }, goals = 0, running = false, finished = false, t0 = 0, last = 0, raf = 0, flash = 0, ptr = null;
     const keys = new Set();
     const specks = Array.from({ length: 160 }, () => ({ x: Math.random() * W, y: TOP + Math.random() * (H - TOP), r: Math.random() * 2 + 0.5, c: Math.random() < 0.5 ? '#a8895a' : '#d4b98a' }));
     const reset = () => { P = { x: 180, y: 181, vx: 0, vy: 0 }; B = { x: 320, y: 181 + (Math.random() * 60 - 30), vx: 0, vy: 0 }; };
     reset();
+    if (/[?&]debug\b/.test(location.search)) window.__kick = { sim: (n, bot) => { goals = 0; reset(); for (let i = 0; i < n; i++) { if (bot) ptr = bot(P, B); update(1); } ptr = null; return goals; } };
 
     const KEYMAP = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd' };
     const kd = e => { const k = KEYMAP[e.key]; if (k && running) { keys.add(k); e.preventDefault(); } };
@@ -330,11 +341,12 @@
 
       const dx = B.x - P.x, dy = B.y - P.y, d = Math.hypot(dx, dy);
       if (d < 19) {
-        const nx = dx / (d || 1), ny = dy / (d || 1), spd = 5.5 + Math.hypot(P.vx, P.vy) * 0.8;
-        B.vx = nx * spd; B.vy = ny * spd; B.x = P.x + nx * 19; B.y = P.y + ny * 19;
+        const nx = dx / (d || 1), ny = dy / (d || 1), spd = 6 + Math.hypot(P.vx, P.vy) * 0.8;
+        const [sx, sy] = assist(nx, ny, B.x, B.y, GX + 20, (GY1 + GY2) / 2, 400, 0.35);
+        B.vx = sx * spd; B.vy = sy * spd; B.x = P.x + nx * 19; B.y = P.y + ny * 19;
       }
-      const ty = clamp(B.y, GY1 + 8, GY2 - 8);
-      K.y += clamp(ty - K.y, -1.25 * dt, 1.25 * dt);
+      const ty = clamp(B.y, GY1 + 14, GY2 - 14);
+      K.y += clamp(ty - K.y, -1.0 * dt, 1.0 * dt);
       const kx = B.x - K.x, ky = B.y - K.y;
       if (Math.hypot(kx, ky) < 17 && B.vx > 0) { B.vx = -Math.abs(B.vx) * 0.6 - 1.5; B.vy += ky * 0.15; }
     }
@@ -652,18 +664,21 @@
       <div class="canvas-wrap pitch"><canvas id="mc" width="640" height="360" role="img" aria-label="${esc(`FTC – ${play.opp}`)}"></canvas></div>
       <div class="row center"><button class="btn" id="mgo" type="button">${esc(u('start'))}</button><button class="btn ghost" id="mskip" type="button">${esc(u('skip'))}</button></div>`;
     const cv = $('#mc', el), ctx = cv.getContext('2d');
-    const W = 640, H = 360, GY1 = 140, GY2 = 220, DUR = play.dur || 45;
+    const W = 640, H = 360, GY1 = 140, GY2 = 220, RY1 = 130, RY2 = 230, DUR = play.dur || 45;
     const FTC = ['#fbf8ef', '#1d6b3c'], OPP = [play.oppColor, play.oppColor];
-    let P, B, O, KL, KR, us = 0, them = 0, running = false, over = false, t0 = 0, last = 0, raf = 0, flash = 0, flashTxt = '', ptr = null;
+    let P, B, O, KL, KR, hold = 0, us = 0, them = 0, running = false, over = false, t0 = 0, last = 0, raf = 0, flash = 0, flashTxt = '', ptr = null;
     const keys = new Set();
     const flakes = play.snow ? Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: Math.random() * H, v: 0.4 + Math.random() * 0.8 })) : [];
     const kickoff = () => {
       P = { x: 250, y: 180, vx: 0, vy: 0 };
       B = { x: 320, y: 180 + (Math.random() * 40 - 20), vx: 0, vy: 0 };
       O = [{ x: 400, y: 150, role: 'chase' }, { x: 480, y: 215, role: 'mark' }];
-      KL = { x: 30, y: 180 }; KR = { x: 610, y: 180 };
+      KL = { x: 30, y: 180 }; KR = { x: 610, y: 180 }; hold = 60;
     };
     kickoff();
+    // Test hook: only with ?debug in the address, lets a script steer the player.
+    if (/[?&]debug\b/.test(location.search)) window.__match = { get P() { return P; }, get B() { return B; }, score: () => [us, them], steer: p => { ptr = p; },
+      sim: (n, bot) => { us = them = 0; kickoff(); for (let i = 0; i < n; i++) { if (bot) ptr = bot(P, B); if (flash > 0) flash--; update(1); } ptr = null; return [us, them]; } };
 
     const KEYMAP = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'd', s: 'd', S: 'd' };
     const kd = e => { const k = KEYMAP[e.key]; if (k && running) { keys.add(k); e.preventDefault(); } };
@@ -684,31 +699,33 @@
       if (keys.has('l')) ax -= 1; if (keys.has('r')) ax += 1; if (keys.has('u')) ay -= 1; if (keys.has('d')) ay += 1;
       if (ptr) { const dx = ptr.x - P.x, dy = ptr.y - P.y, d = Math.hypot(dx, dy); if (d > 6) { ax = dx / d; ay = dy / d; } }
       const m = Math.hypot(ax, ay);
-      P.vx = m ? ax / m * 3.2 : 0; P.vy = m ? ay / m * 3.2 : 0;
+      P.vx = m ? ax / m * 3.5 : 0; P.vy = m ? ay / m * 3.5 : 0;
       P.x = clamp(P.x + P.vx * dt, 40, W - 40); P.y = clamp(P.y + P.vy * dt, 14, H - 14);
 
       B.x += B.vx * dt; B.y += B.vy * dt;
       const f = Math.pow(0.975, dt); B.vx *= f; B.vy *= f;
       if (B.y < 7) { B.y = 7; B.vy = Math.abs(B.vy) * 0.7; }
       if (B.y > H - 7) { B.y = H - 7; B.vy = -Math.abs(B.vy) * 0.7; }
-      if (B.x > W - 22 && B.y > GY1 && B.y < GY2) { scored(true); return; }
+      if (B.x > W - 22 && B.y > RY1 && B.y < RY2) { scored(true); return; }
       if (B.x < 22 && B.y > GY1 && B.y < GY2) { scored(false); return; }
       if (B.x > W - 10) { B.x = W - 10; B.vx = -Math.abs(B.vx) * 0.7; }
       if (B.x < 10) { B.x = 10; B.vx = Math.abs(B.vx) * 0.7; }
 
       const dP = Math.hypot(B.x - P.x, B.y - P.y);
-      if (dP < 19) { const nx = (B.x - P.x) / (dP || 1), ny = (B.y - P.y) / (dP || 1), spd = 5.5 + Math.hypot(P.vx, P.vy) * 0.8; B.vx = nx * spd; B.vy = ny * spd; B.x = P.x + nx * 19; B.y = P.y + ny * 19; }
+      if (dP < 19) { const nx = (B.x - P.x) / (dP || 1), ny = (B.y - P.y) / (dP || 1), spd = 6 + Math.hypot(P.vx, P.vy) * 0.8; const [sx, sy] = assist(nx, ny, B.x, B.y, W, 180, 400, 0.35); B.vx = sx * spd; B.vy = sy * spd; B.x = P.x + nx * 19; B.y = P.y + ny * 19; }
+      if (hold > 0) hold -= dt;
 
       for (const o of O) {
         let tx = B.x, ty = B.y;
         if (o.role === 'mark') { tx = clamp(B.x + 60, 320, 570); ty = B.y * 0.7 + 180 * 0.3; }
-        const dx = tx - o.x, dy = ty - o.y, d = Math.hypot(dx, dy), sp = play.oppSpeed * (o.role === 'mark' ? 0.9 : 1);
+        if (hold > 0) continue;
+        const dx = tx - o.x, dy = ty - o.y, d = Math.hypot(dx, dy), sp = play.oppSpeed * (o.role === 'mark' ? 0.8 : 1);
         if (d > 2) { o.x += dx / d * Math.min(sp * dt, d); o.y += dy / d * Math.min(sp * dt, d); }
-        if (Math.hypot(B.x - o.x, B.y - o.y) < 19) kick(o, 14, 180 + (Math.random() * 90 - 45), o.role === 'mark' ? 6.5 : 5.8);
+        if (Math.hypot(B.x - o.x, B.y - o.y) < 19) kick(o, 14, 180 + (Math.random() * 150 - 75), o.role === 'mark' ? 5.6 : 5.0);
       }
-      for (const [k, dir] of [[KL, 1], [KR, -1]]) {
-        const ty = clamp(B.y, GY1 + 8, GY2 - 8);
-        k.y += clamp(ty - k.y, -1.3 * dt, 1.3 * dt);
+      for (const [k, dir, sp, y1, y2] of [[KL, 1, 1.6, GY1, GY2], [KR, -1, 1.05, RY1, RY2]]) {
+        const ty = clamp(B.y, y1 + 14, y2 - 14);
+        k.y += clamp(ty - k.y, -sp * dt, sp * dt);
         if (Math.hypot(B.x - k.x, B.y - k.y) < 18 && Math.sign(B.vx) === -dir) { B.vx = dir * (Math.abs(B.vx) * 0.6 + 1.5); B.vy += (B.y - k.y) * 0.15; }
       }
       for (const fl of flakes) { fl.y += fl.v * dt; fl.x += Math.sin(fl.y / 30) * 0.3; if (fl.y > H) { fl.y = 0; fl.x = Math.random() * W; } }
@@ -728,7 +745,7 @@
       ctx.strokeRect(8, 8, W - 16, H - 16); ctx.beginPath(); ctx.moveTo(W / 2, 8); ctx.lineTo(W / 2, H - 8); ctx.stroke();
       ctx.beginPath(); ctx.arc(W / 2, H / 2, 40, 0, Math.PI * 2); ctx.stroke();
       ctx.strokeRect(8, 110, 60, 140); ctx.strokeRect(W - 68, 110, 60, 140);
-      for (const gx of [4, W - 22]) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(gx, GY1, 18, GY2 - GY1); ctx.strokeStyle = '#fbf8ef'; ctx.lineWidth = 4; ctx.strokeRect(gx, GY1, 18, GY2 - GY1); }
+      for (const [gx, y1, y2] of [[4, GY1, GY2], [W - 22, RY1, RY2]]) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(gx, y1, 18, y2 - y1); ctx.strokeStyle = '#fbf8ef'; ctx.lineWidth = 4; ctx.strokeRect(gx, y1, 18, y2 - y1); }
       player(KL.x, KL.y, ['#4a3b30', '#4a3b30'], '#1d6b3c');
       player(KR.x, KR.y, ['#2a2620', '#2a2620']);
       for (const o of O) player(o.x, o.y, OPP);

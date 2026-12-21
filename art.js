@@ -216,8 +216,62 @@ const ART = (() => {
     + person(230, 276, { run: 1, shirt: [C.white, C.green] }) + person(560, 250, { kick: 1, shirt: [C.white, C.green] }) + ballAt(620, 222, 7) + person(470, 270, { run: 1, flip: 1, shirt: ['#8a8f96', C.white] }) + person(380, 240, { run: 1, shirt: ['#8a8f96', C.white], flip: 1 }) + person(740, 232, { arms: 'up', shirt: [C.dark, C.dark] }) + snow(70)
     + rect(330, 20, 140, 54, C.ink) + txt(400, 56, 'FTC – UFC', 24, `font-weight="700" fill="${C.white}"`); };
 
+
+  // ── F.T.C. seal: a period-style round club stamp drawn for the game (not the club's crest) ──
+  function emblem(label = 'F.T.C.') {
+    const id = `em${++uid}`;
+    return `<svg viewBox="0 0 120 120" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">
+      <defs><path id="${id}r" d="M60 104 A44 44 0 1 1 60.01 104"/></defs>
+      <circle cx="60" cy="60" r="57" fill="${C.paper}" stroke="${C.green}" stroke-width="3"/>
+      <circle cx="60" cy="60" r="33" fill="none" stroke="${C.green}" stroke-width="1.6"/>
+      <text font-family="Georgia, serif" font-size="10" font-weight="700" letter-spacing="0.6" fill="${C.green}"><textPath href="#${id}r" startOffset="50%" text-anchor="middle" textLength="262" lengthAdjust="spacing">· FERENCVÁROSI TORNA CLUB · BUDAPEST ·</textPath></text>
+      <text x="60" y="58" font-family="Georgia, serif" font-size="19" font-weight="700" fill="${C.ink}" text-anchor="middle">F·T·C</text>
+      <rect x="44" y="64" width="16" height="6" fill="${C.white}" stroke="${C.ink}" stroke-width="1"/><rect x="60" y="64" width="16" height="6" fill="${C.green}" stroke="${C.ink}" stroke-width="1"/>
+      <text x="60" y="84" font-family="Georgia, serif" font-size="11" font-weight="700" fill="${C.green}" text-anchor="middle" letter-spacing="1">1899</text>
+</svg>`;
+  }
+  const seal = (x, y, s = 1) => `<g transform="translate(${x - 60 * s} ${y - 60 * s}) scale(${s})">${emblem().replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</g>`;
+
+  // ── keepsakes: small drawn objects shown with "what really happened" ──
+  function card(inner, label, bg = '#8a6a4b') {
+    return `<svg viewBox="0 0 400 240" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="240" fill="${bg}"/>${inner}<rect x="1" y="1" width="398" height="238" fill="none" stroke="${C.ink}" stroke-width="2"/></svg>`;
+  }
+  const lines = (x, y, w, n, gap = 14, c = '#8a7d66') => Array.from({ length: n }, (_, i) => ln(x, y + i * gap, x + w - (i % 3) * 18, y + i * gap, 1.2, c)).join('');
+  const dots = (x, y, w) => ln(x, y, x + w, y, 1.4, '#8a7d66').replace('/>', ' stroke-dasharray="2 4"/>');
+  const K = {};
+  K.grund = () => ell(200, 214, 80, 12, 'rgba(0,0,0,.2)') + circ(200, 130, 74, '#e4dccb', C.ink, 3)
+    + path('M140 92 Q200 140 262 104 M132 150 Q200 120 268 160 M170 64 Q190 130 168 198 M232 66 Q214 130 236 198', 'none', '#6b5f4b', 2.5)
+    + path('M196 56 q-6 -18 8 -26 q10 -6 14 6', 'none', C.ink, 2.5) + txt(330, 40, 'rongylabda', 16, `font-style="italic" fill="${C.paper}"`);
+  K.founding = () => rect(70, 26, 260, 190, C.white, C.ink, 1.5) + seal(200, 100, 1.05) + txt(200, 186, 'megalakult', 13, 'font-style="italic"') + txt(200, 204, '1899. május 3.', 15, 'font-weight="700"');
+  K.recruit = () => rect(110, 16, 180, 210, '#fbf6e6', C.ink, 1.5) + txt(200, 50, 'TAGTOBORZÁS', 18, 'font-weight="700"') + txt(200, 72, 'F. T. C.', 15) + ln(130, 84, 270, 84, 2)
+    + ['Mester utca', 'Soroksári út', 'Ráday utca', 'Bakáts tér', 'Lónyay utca'].map((s, i) => txt(200, 108 + i * 22, s, 13, 'font-style="italic"')).join('')
+    + rect(176, 208, 24, 9, C.white, C.ink, 1) + rect(200, 208, 24, 9, C.green, C.ink, 1) + circ(122, 28, 4, C.red) + circ(278, 28, 4, C.red);
+  K.build = () => rect(30, 20, 340, 200, '#e9e2cf', C.ink, 1.5) + rect(70, 50, 230, 140, '#c9d0a8', C.ink, 2) + ln(185, 50, 185, 190, 1.5, C.white) + circ(185, 120, 20, 'none', C.white, 1.5)
+    + rect(66, 100, 6, 40, C.white, C.ink, 1) + rect(298, 100, 6, 40, C.white, C.ink, 1) + rect(60, 40, 250, 160, 'none', C.wood2, 3).replace('/>', ' stroke-dasharray="6 4"/>')
+    + rect(318, 60, 40, 34, '#d9c49b', C.ink, 1.5) + txt(338, 108, 'öltöző', 11, 'font-style="italic"') + rect(318, 130, 40, 28, '#cfd7dc', C.ink, 1.5) + txt(338, 172, 'zuhany', 11, 'font-style="italic"')
+    + txt(185, 214, 'SOROKSÁRI ÚT', 12, 'font-weight="700" letter-spacing="2"') + txt(46, 120, 'kerítés', 10, 'font-style="italic" transform="rotate(-90 46 120)"');
+  K.documents = () => paper(60, 26, 170, 196, -4, 0, '#fffdf3') + txt(144, 70, 'A', 12, 'transform="rotate(-4 144 70)"') + txt(144, 96, 'FERENCVÁROSI', 13, 'font-weight="700" transform="rotate(-4 144 96)"') + txt(144, 114, 'TORNA CLUB', 13, 'font-weight="700" transform="rotate(-4 144 114)"') + txt(144, 140, 'ALAPSZABÁLYAI', 12, 'transform="rotate(-4 144 140)"')
+    + `<g opacity=".85" transform="rotate(8 300 130)">${seal(300, 130, 0.95).replace(/#1d6b3c/g, '#9b2b22')}</g>`;
+  K.ball = () => `<g transform="rotate(-4 200 120)">` + rect(120, 14, 160, 212, '#fffaf0', C.ink, 1.5) + rect(128, 22, 144, 196, 'none', C.gold, 1.5) + txt(200, 52, 'F. T. C.', 14, 'font-weight="700"') + txt(200, 74, 'TÁNCREND', 17, 'font-weight="700" letter-spacing="2"') + txt(200, 92, '1900. január 27.', 11, 'font-style="italic"')
+    + ['keringő', 'csárdás', 'polka', 'négyes', 'keringő'].map((s, i) => txt(160, 118 + i * 19, s, 11, 'text-anchor="start" font-style="italic"').replace('text-anchor="middle"', '') + dots(208, 115 + i * 19, 52)).join('') + '</g>'
+    + path('M280 40 q30 6 40 40', 'none', C.green, 3) + circ(322, 84, 5, C.green);
+  K.thompson = () => rect(70, 20, 260, 200, '#fffaf0', C.ink, 1.5) + rect(80, 30, 240, 180, 'none', C.green, 3) + rect(86, 36, 228, 168, 'none', C.gold, 1)
+    + path('M90 40 q20 0 20 20 M310 40 q-20 0 -20 20 M90 200 q20 0 20 -20 M310 200 q-20 0 -20 -20', 'none', C.green, 2)
+    + txt(200, 82, 'MEGHÍVÓ', 24, 'font-weight="700" letter-spacing="3"') + txt(200, 108, 'labdarúgó-mérkőzésre', 13, 'font-style="italic"') + txt(200, 142, '1900. április 15.', 14, 'font-weight="700"') + txt(200, 162, 'húsvétvasárnap', 12, 'font-style="italic"') + txt(200, 188, 'F. T. C.', 13);
+  K.tournament = () => rect(90, 10, 220, 220, '#f3ead2', C.ink, 1.5) + txt(200, 36, 'SPORT-VILÁG', 15, 'font-weight="700" letter-spacing="1"') + ln(104, 44, 296, 44, 2)
+    + [0, 1, 2, 3].map(i => dots(110, 64 + i * 16, 180)).join('') + rect(104, 128, 192, 22, 'rgba(240,200,80,.45)', 'none', 0) + txt(200, 144, 'F. T. C. ...... zöld-fehér', 13, 'font-weight="700"')
+    + [0, 1, 2, 3].map(i => dots(110, 168 + i * 16, 180)).join('');
+  K.federation = () => rect(60, 14, 280, 212, '#fffdf6', C.ink, 1.5) + seal(110, 62, 0.62) + txt(240, 52, 'FERENCVÁROSI', 15, 'font-weight="700" letter-spacing="1"') + txt(240, 72, 'TORNA CLUB', 15, 'font-weight="700" letter-spacing="1"') + txt(240, 90, 'Budapest, IX.', 11, 'font-style="italic"')
+    + ln(74, 112, 326, 112, 1.5, C.green) + lines(84, 136, 232, 6, 14);
+  K.derby = () => rect(80, 30, 240, 150, '#2f3a33', C.wood2, 8) + txt(200, 78, 'FTC – UFC', 24, `font-weight="700" fill="${C.white}"`) + txt(200, 128, '2 : 1', 40, `font-weight="700" fill="${C.white}"`) + txt(200, 162, '1900. XII. 23.', 13, `fill="${C.white}"`)
+    + ln(120, 180, 100, 228, 6, C.wood2) + ln(280, 180, 300, 228, 6, C.wood2);
+  K.firstmatch = () => rect(110, 20, 180, 200, '#f3ead2', C.ink, 1.5) + txt(200, 46, 'Football.', 15, 'font-weight="700" font-style="italic"') + lines(126, 66, 148, 9, 14) + path('M120 60 h-14 v130 h14', 'none', C.red, 2) + txt(84, 128, '9 sor', 13, `font-style="italic" fill="${C.paper}"`);
+
   return {
     scene: (id, label) => (S[id] ? svg(S[id](), label, id === 'nomatch' ? ['#aab2b8', '#c4c9cb'] : id === 'derby' || id === 'cover1900' ? ['#cfd6db', '#e6e9e8'] : undefined) : ''),
     portrait,
+    emblem,
+    has: id => !!K[id],
+    keepsake: (id, label) => (K[id] ? card(K[id](), label, id === 'grund' ? '#8a6a4b' : id === 'derby' ? '#c2c7b2' : '#8a6a4b') : ''),
   };
 })();

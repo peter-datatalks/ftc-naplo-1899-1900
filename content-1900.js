@@ -92,7 +92,7 @@ const SCENES_1900 = [
       hu: [`Március 21-én megjelenik az első hivatalos hír: az FTC futballcsapata vasárnap játssza első mérkőzését. Az ellenfél az Óbudai TE.`, `Te irányítod a fehér-zöld játékost: rúgj gólt a jobb oldali kapuba, és vigyázz, mert az ellenfél is támad!`],
       en: [`On 21 March the first official news appears: the FTC football team will play its first match on Sunday. The opponents: Óbudai TE.`, `You control the white-green player: score in the goal on the right – and watch out, the opponents attack too!`],
     },
-    play: { type: 'match', opp: `Óbudai TE`, short: `ÓTE`, oppColor: '#3b3f5c', oppSpeed: 2.0, dur: 45 },
+    play: { type: 'match', opp: `Óbudai TE`, short: `ÓTE`, oppColor: '#3b3f5c', oppSpeed: 1.6, dur: 45 },
     reveal: {
       text: {
         hu: `Az első mérkőzésről mindössze 9 soros tudósítás jelent meg, összeállítás nélkül. Az FTC elvesztette története első mérkőzését – de egy hétnek sem kellett eltelnie a második mérkőzésig, amely egyben az első győzelmet hozta (március 31.). A harmadik mérkőzés után már teljes volt az „eredménypaletta”: vereség, győzelem és az első döntetlen is megszületett.`,
@@ -390,7 +390,7 @@ const SCENES_1900 = [
       hu: [`Az esztendő utolsó futballmérkőzése. Senki sem gondolja, hogy ez a párosítás egyszer a magyar labdarúgás legnagyobb szenvedélyeket hordozó mérkőzése lesz.`, `Az ellenfél: az Ujpesti Football Club. Hajrá!`],
       en: [`The last football match of the year. Nobody imagines that this fixture will one day become the most passionate match in Hungarian football.`, `The opponents: Ujpesti Football Club. Come on!`],
     },
-    play: { type: 'match', opp: `Ujpesti FC`, short: `UFC`, oppColor: '#8a8f96', oppSpeed: 2.25, dur: 45, snow: true },
+    play: { type: 'match', opp: `Ujpesti FC`, short: `UFC`, oppColor: '#8a8f96', oppSpeed: 1.8, dur: 45, snow: true },
     reveal: {
       text: {
         hu: `FTC – Ujpesti FC 2:1. Ez a mérkőzés volt a mai derbik történetében az első: az Ujpesti Football Club bő két hónappal később egyesült az Ujpesti Torna Egylettel – mondhatni beolvadt abba, hiszen felvette a nevét.`,

@@ -345,3 +345,17 @@ canvas { width: 100%; height: auto; display: block; touch-action: none; }
 .dq-name { font-size: 24px; font-weight: 700; }
 .dq-clue { font-style: italic; color: var(--muted); margin: 4px 0 12px; }
 .canvas-wrap.pitch { background: #a3ad74; }
+
+/* ── Seal, keepsakes, archive thumbnails ── */
+.brand-seal { display: inline-block; width: 26px; height: 26px; vertical-align: -7px; margin-right: 4px; }
+.brand-seal svg { width: 100%; height: 100%; display: block; }
+.cover-seal { width: 112px; height: 112px; margin: 0 auto 10px; transform: rotate(-6deg); filter: drop-shadow(2px 3px 0 rgba(42,38,32,.15)); }
+.cover-seal.small { width: 84px; height: 84px; }
+.cover-seal svg { width: 100%; height: 100%; display: block; }
+.keepsake { float: right; width: min(46%, 290px); margin: 0 0 10px 16px; position: relative; transform: rotate(1.5deg); }
+.keepsake svg { display: block; width: 100%; height: auto; box-shadow: 3px 4px 0 rgba(42,38,32,.18); }
+.keepsake figcaption { position: absolute; right: 6px; bottom: 4px; font-size: 11px; font-style: italic; background: rgba(244,236,216,.85); padding: 0 5px; border-radius: 2px; }
+.clip::after { content: ''; display: block; clear: both; }
+@media (max-width: 560px) { .keepsake { float: none; width: 100%; margin: 0 0 12px; transform: none; } }
+.card .thumb { margin: -2px 0 8px; }
+.card .thumb svg { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; border-radius: 2px; }
