@@ -11,6 +11,7 @@
   let S = load() || fresh();
   let view = 'title';
   let cleanup = null;
+  let Q = null; // the final quiz in progress
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -71,7 +72,7 @@
 
   function renderStats(changed) {
     const el = $('#stats');
-    if (view === 'title') { el.innerHTML = ''; return; }
+    if (view === 'title' || view === 'quiz') { el.innerHTML = ''; return; }
     const rows = [['members', S.members, ''], ['funds', S.funds, ` ${u('korona')}`], ['goodwill', S.goodwill, '']];
     el.innerHTML = rows.map(([k, v, suf]) => {
       const d = changed && changed[k];
@@ -98,6 +99,8 @@
     renderHeader();
     if (view === 'title') renderTitle();
     else if (view === 'end') renderEnd();
+    else if (view === 'quiz' && Q) renderQuiz();
+    else if (view === 'quiz') { view = 'title'; renderTitle(); }
     else renderScene();
   }
 
@@ -218,9 +221,11 @@
             </div>
           </article>`).join('')}
         </div>
+        ${quizCardHTML()}
         <p class="fine">${esc(u('disclaimer'))}</p>
       </section>`;
     $$('[data-start]').forEach(b => b.onclick = () => startAct(+b.dataset.start));
+    const qs = $('#quizStart'); if (qs) qs.onclick = startQuiz;
     $$('[data-cont]').forEach(b => b.onclick = () => go('scene'));
     cleanup = initSlideshow();
   }
@@ -312,20 +317,174 @@
              <div class="row center"><button class="btn ghost" id="endArch" type="button">${esc(u('archive'))}</button><button class="btn" id="toCover" type="button">${esc(u('backToCover'))}</button></div>`}
         <p class="fine">${esc(u('disclaimer'))}</p>
       </section>`;
-    $('#endArch').onclick = openArchive;
+    $('#endArch').onclick = () => openArchive();
     const n = $('#nextAct'); if (n) n.onclick = () => startAct(S.act + 1);
     const c = $('#toCover'); if (c) c.onclick = () => go('title');
   }
 
+  // ── Final quiz ────────────────────────────────────────────
+  // Unlocks once every card is collected (or with ?unlock in the address, for testing).
+  const QUIZ_N = 21;
+  const QUIZ_BEST = 'ftc1899-quiz-best';
+  const pool = () => (typeof QUIZ === 'undefined' ? [] : QUIZ.filter(q => ACTS.some(a => a.year === q.year && a.scenes.some(sc => sc.id === q.scene))));
+  const missingActs = () => ACTS.filter(a => a.scenes.some(sc => !S.cards.includes(sc.id)));
+  const cardsHave = () => ACTS.reduce((n, a) => n + a.scenes.filter(sc => S.cards.includes(sc.id)).length, 0);
+  const testUnlock = /[?&]unlock\b/.test(location.search);
+  const quizOpen = () => pool().length > 0 && (testUnlock || missingActs().length === 0);
+  const fill = (str, o) => Object.entries(o).reduce((r, [k, v]) => r.split(`{${k}}`).join(String(v)), str);
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function rankFor(score, n) {
+    const scaled = n ? score * 21 / n : 0;
+    let r = RANKS[0];
+    for (const k of RANKS) if (scaled >= k.min) r = k;
+    return r;
+  }
+  function loadBest() { try { const b = JSON.parse(store.get(QUIZ_BEST)); return b && typeof b.score === 'number' ? b : null; } catch { return null; } }
+
+  function quizCardHTML() {
+    const P = pool();
+    if (!P.length) return '';
+    const best = loadBest();
+    if (quizOpen()) {
+      return `<section class="quiz-card open">
+        <div class="quiz-seal" aria-hidden="true">${ART.emblem('')}</div>
+        <div><h2>${esc(u('quizH'))}</h2>
+        <p>${esc(fill(u('quizIntro'), { n: Math.min(QUIZ_N, P.length) }))}</p>
+        ${best ? `<p class="quiz-best">${esc(fill(u('quizBest'), { score: best.score, n: best.n, rank: t(rankFor(best.score, best.n).title) }))}</p>` : ''}
+        <div class="row"><button class="btn" id="quizStart" type="button">${esc(u('quizStart'))}</button></div></div>
+      </section>`;
+    }
+    const have = cardsHave(), miss = missingActs();
+    return `<section class="quiz-card locked">
+      <div class="quiz-seal" aria-hidden="true">${ART.emblem('')}</div>
+      <div><h2>${esc(u('quizH'))} <span class="lock" aria-hidden="true">🔒</span></h2>
+      <p>${esc(fill(u('quizIntro'), { n: Math.min(QUIZ_N, P.length) }))}</p>
+      <p>${esc(fill(u('quizLocked'), { total: TOTAL, n: have }))}</p>
+      <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${TOTAL}" aria-valuenow="${have}" aria-label="${esc(u('quizH'))}"><i style="width:${Math.round(have / TOTAL * 100)}%"></i></div>
+      <p class="quiz-miss">${miss.length > 6 ? esc(fill(u('quizMissingN'), { k: miss.length })) : `${esc(u('quizMissing'))} ${miss.map(a => `${T(a.num)} (${a.year})`).join(', ')}`}</p></div>
+    </section>`;
+  }
+
+  // One question per act, then extras (at most two per act), in year order.
+  function pickQuestions() {
+    const P = pool(), byYear = {};
+    P.forEach((q, i) => (byYear[q.year] = byYear[q.year] || []).push(i));
+    const chosen = [], used = new Set(), perYear = {};
+    for (const a of ACTS) {
+      const list = byYear[a.year];
+      if (!list) continue;
+      const i = list[Math.floor(Math.random() * list.length)];
+      chosen.push(i); used.add(i); perYear[a.year] = 1;
+    }
+    const n = Math.min(QUIZ_N, P.length);
+    for (const i of shuffle(P.map((_, k) => k))) {
+      if (chosen.length >= n) break;
+      if (used.has(i) || (perYear[P[i].year] || 0) >= 2) continue;
+      chosen.push(i); used.add(i); perYear[P[i].year] = (perYear[P[i].year] || 0) + 1;
+    }
+    for (const i of shuffle(P.map((_, k) => k))) { if (chosen.length >= n) break; if (!used.has(i)) { chosen.push(i); used.add(i); } }
+    const keep = shuffle(chosen.slice(0, n)).sort((x, y) => P[x].year - P[y].year);
+    return keep.map(i => {
+      const q = P[i];
+      return { q, order: shuffle([0, 1, 2, 3]), picked: null }; // 0 is the right answer
+    });
+  }
+  function startQuiz() { Q = { items: pickQuestions(), i: 0, done: false, newBest: false }; go('quiz'); }
+  const qOpt = (q, k) => (k === 0 ? q.a : q.wrong[k - 1]);
+
+  function renderQuiz() {
+    if (Q.done) return renderQuizResult();
+    const it = Q.items[Q.i], q = it.q, n = Q.items.length, a = ACTS.find(x => x.year === q.year);
+    const answered = it.picked !== null;
+    $('#page').innerHTML = `
+      <section class="quiz">
+        <div class="quiz-top">
+          <span class="quiz-kicker">${esc(u('quizH'))} · ${esc(fill(u('quizQ'), { i: Q.i + 1, n }))}</span>
+          <button class="btn ghost small" id="quizQuit" type="button">${esc(u('quizQuit'))}</button>
+        </div>
+        <div class="meter" aria-hidden="true"><i style="width:${Math.round((Q.i + (answered ? 1 : 0)) / n * 100)}%"></i></div>
+        <div class="quiz-year">${a ? `${T(a.num)} · ` : ''}${q.year}</div>
+        <h2 class="quiz-q" id="quizQ" tabindex="-1">${T(q.q)}</h2>
+        <div class="quiz-opts" role="group" aria-labelledby="quizQ">
+          ${it.order.map(k => {
+            const cls = !answered ? '' : k === 0 ? ' right' : k === it.picked ? ' wrong' : ' dim';
+            return `<button class="quiz-opt${cls}" type="button" data-k="${k}" ${answered ? 'disabled' : ''}>${T(qOpt(q, k))}${answered && k === 0 ? ' <span class="mark" aria-hidden="true">✓</span>' : answered && k === it.picked ? ' <span class="mark" aria-hidden="true">✗</span>' : ''}</button>`;
+          }).join('')}
+        </div>
+        ${answered ? `<div class="quiz-why ${it.picked === 0 ? 'ok' : 'no'}" role="status">
+          <b>${it.picked === 0 ? esc(u('quizRight')) : esc(fill(u('quizWrong'), { a: t(q.a) }))}</b>
+          <p>${T(q.why)}</p>
+          <div class="row"><button class="linkish" id="quizReread" type="button">${esc(u('quizReread'))}</button></div>
+        </div>
+        <div class="row center"><button class="btn" id="quizNext" type="button">${esc(u(Q.i + 1 < n ? 'quizNext' : 'quizFinish'))}</button></div>` : ''}
+      </section>`;
+    $('#quizQuit').onclick = () => { Q = null; go('title'); };
+    $$('.quiz-opt:not([disabled])').forEach(b => b.onclick = () => { it.picked = +b.dataset.k; renderQuiz(); const nx = $('#quizNext'); if (nx) nx.focus(); });
+    const rr = $('#quizReread'); if (rr) rr.onclick = () => openArchive({ year: q.year, scene: q.scene });
+    const nx = $('#quizNext');
+    if (nx) nx.onclick = () => {
+      if (Q.i + 1 < n) { Q.i++; renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' }); const h = $('#quizQ'); if (h) h.focus({ preventScroll: true }); }
+      else finishQuiz();
+    };
+  }
+
+  function finishQuiz() {
+    const score = Q.items.filter(x => x.picked === 0).length, n = Q.items.length;
+    const best = loadBest();
+    Q.newBest = !best || score / n > best.score / best.n;
+    if (Q.newBest) store.set(QUIZ_BEST, JSON.stringify({ score, n }));
+    Q.done = true; Q.score = score;
+    go('quiz');
+  }
+
+  function renderQuizResult() {
+    const n = Q.items.length, score = Q.score, r = rankFor(score, n);
+    const missed = Q.items.filter(x => x.picked !== 0);
+    $('#page').innerHTML = `
+      <section class="cover end quiz-result">
+        <div class="cover-seal small">${ART.emblem(esc(u('sealAlt')))}</div>
+        <div class="cover-kicker">${esc(u('quizH'))} · ${esc(u('quizResultH'))}</div>
+        <h1 class="smaller">${T(r.title)}</h1>
+        <div class="ribbon" aria-hidden="true"><i></i><i></i></div>
+        <p class="quiz-score">${esc(fill(u('quizScore'), { score, n }))}${Q.newBest ? ` <span class="badge">${esc(u('quizNewBest'))}</span>` : ''}</p>
+        <p class="cover-intro">${T(r.text)}</p>
+        <ol class="rank-ladder">${RANKS.slice().reverse().map(k => `<li class="${k === r ? 'on' : ''}"><b>${T(k.title)}</b> <span>${Math.ceil(k.min * n / 21)}+</span></li>`).join('')}</ol>
+        ${missed.length ? `<div class="facts quiz-missed"><h3>${esc(u('quizReview'))}</h3><ul>${missed.map(x => `<li><span class="yr">${x.q.year}</span> ${T(x.q.q)} <b>${T(x.q.a)}</b> <button class="linkish" type="button" data-rr="${x.q.year}:${esc(x.q.scene)}">${esc(u('quizReread'))}</button></li>`).join('')}</ul></div>` : ''}
+        <div class="row center">
+          <button class="btn ghost" id="quizShare" type="button">${esc(u('quizShare'))}</button>
+          <button class="btn ghost" id="quizHome" type="button">${esc(u('backToCover'))}</button>
+          <button class="btn" id="quizAgain" type="button">${esc(u('quizRetry'))}</button>
+        </div>
+        <p class="share-note" id="shareNote" role="status"></p>
+      </section>`;
+    $$('[data-rr]').forEach(b => b.onclick = () => { const [y, ...id] = b.dataset.rr.split(':'); openArchive({ year: +y, scene: id.join(':') }); });
+    $('#quizAgain').onclick = startQuiz;
+    $('#quizHome').onclick = () => { Q = null; go('title'); };
+    $('#quizShare').onclick = async () => {
+      const text = fill(u('quizShareText'), { score, n, rank: t(r.title), from: ACTS[0].year, to: ACTS[ACTS.length - 1].year });
+      const url = location.href.split('?')[0].split('#')[0];
+      const note = $('#shareNote');
+      try {
+        if (navigator.share) { await navigator.share({ text, url }); return; }
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        note.textContent = u('quizShared');
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+        note.textContent = `${text} ${url}`;
+      }
+    };
+  }
+
   // ── Archive ───────────────────────────────────────────────
-  function openArchive() {
+  function openArchive(focus) {
     const m = $('#archive');
+    const openAct = focus ? ACTS.findIndex(a => a.year === focus.year) : S.act;
     m.innerHTML = `
       <div class="modal-card" role="dialog" aria-modal="true" aria-label="${esc(u('archive'))}">
         <div class="modal-head"><h2>${esc(u('archive'))}</h2><button class="btn ghost small" id="closeArch" type="button">${esc(u('close'))}</button></div>
-        ${ACTS.map((a, i) => `<details class="arch-group" ${i === S.act ? 'open' : ''}><summary class="arch-act">${T(a.num)} · ${a.year} · ${T(a.title)} <small>${a.scenes.filter(sc => S.cards.includes(sc.id)).length}/${a.scenes.length}</small></summary>
+        ${ACTS.map((a, i) => `<details class="arch-group" ${i === openAct ? 'open' : ''}><summary class="arch-act">${T(a.num)} · ${a.year} · ${T(a.title)} <small>${a.scenes.filter(sc => S.cards.includes(sc.id)).length}/${a.scenes.length}</small></summary>
         <ol class="cards">${a.scenes.map(sc => S.cards.includes(sc.id)
-          ? `<li class="card"><div class="thumb" aria-hidden="true">${sc.photo ? `<img src="${esc(sc.photo.src)}" alt="" loading="lazy">` : ART.scene(sc.art || sc.id, '')}</div><div class="date">${T(sc.date)}</div><h3>${T(sc.card)}</h3><p>${T(sc.reveal.text)}</p>${sourcesHTML(sc.reveal.sources)}</li>`
+          ? `<li class="card${focus && focus.year === a.year && focus.scene === sc.id ? ' hl' : ''}" data-card="${a.year}:${esc(sc.id)}"><div class="thumb" aria-hidden="true">${sc.photo ? `<img src="${esc(sc.photo.src)}" alt="" loading="lazy">` : ART.scene(sc.art || sc.id, '')}</div><div class="date">${T(sc.date)}</div><h3>${T(sc.card)}</h3><p>${T(sc.reveal.text)}</p>${sourcesHTML(sc.reveal.sources)}</li>`
           : `<li class="card locked"><div class="date">${T(sc.date)}</div><h3>· · ·</h3><p>${esc(u('locked'))}</p></li>`).join('')}
         </ol></details>`).join('')}
       </div>`;
@@ -333,6 +492,8 @@
     $('#closeArch').onclick = closeArchive;
     m.onclick = e => { if (e.target === m) closeArchive(); };
     $('#closeArch').focus();
+    const hl = focus && $('.card.hl', m);
+    if (hl) hl.scrollIntoView({ block: 'center' });
   }
   function closeArchive() { const m = $('#archive'); m.hidden = true; m.innerHTML = ''; $('#archiveBtn').focus(); }
 
@@ -924,7 +1085,7 @@
 
   // ── Wiring ────────────────────────────────────────────────
   $('#brand').onclick = () => go('title');
-  $('#archiveBtn').onclick = openArchive;
+  $('#archiveBtn').onclick = () => openArchive();
   $('#langBtn').onclick = () => {
     lang = lang === 'hu' ? 'en' : 'hu';
     store.set(LANG_KEY, lang);
@@ -936,10 +1097,11 @@
 
   // Keep the diary open on the same page when a new version of the artifact loads.
   const hot = window.claude?.hot;
-  hot?.snapshot?.(() => ({ S, lang, view }));
+  hot?.snapshot?.(() => ({ S, lang, view, Q }));
   function start(d) {
     if (d && d.S && typeof d.S.scene === 'number') { S = { act: 0, cards: [], ...d.S }; view = d.view || 'title'; }
     if (d && (d.lang === 'en' || d.lang === 'hu')) lang = d.lang;
+    if (d && d.Q && Array.isArray(d.Q.items)) Q = d.Q;
     render();
   }
   if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});

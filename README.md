@@ -31,6 +31,8 @@ The diary volumes for 1911–1913 and 1920–1926 are not in the game yet.
 
 Every page is a dated diary entry with a choice, a football match or a newspaper puzzle, followed by a "Mi történt valójában? / What really happened?" panel with links to the newspaper sources. From 1901 on, scenes show photos and newspaper cuttings reproduced in the diaries.
 
+The title page opens with a slideshow of ten of the diaries' best-known photos. Once a player has collected all the cards, a **Záróvizsga / Final exam** unlocks: 21 multiple-choice questions drawn from a pool of 54 (one from every act, plus three extra), ending in a rank from *Szurkoló / Supporter* to *A Napló őrzője / Keeper of the Diary*. Every question restates a fact from its act. To try the exam without playing every act, add `?unlock` to the address.
+
 ## Futtatás / Running it
 
 No build step and no dependencies. Open `index.html` in a browser, or serve the folder:
@@ -40,6 +42,7 @@ python3 -m http.server 8000
 ```
 
 Check a year's content with `node tools/validate.js 1905`.
+Quiz questions live in `quiz-parts/<year>.json`; after editing them, rebuild and check the pool with `node tools/build-quiz.js`, which writes `quiz.js`.
 
 ## Fájlok / Files
 
@@ -52,8 +55,11 @@ Check a year's content with `node tools/validate.js 1905`.
 | `content-1900.js` | Act II (1900) and the act list |
 | `content-19xx.js` | One act per later year |
 | `photos/19xx/` | Photos and newspaper cuttings from that year's diary |
-| `game.js` | Game engine and minigames |
+| `game.js` | Game engine, minigames, slideshow and final exam |
+| `quiz.js` | Final-exam question pool (built from `quiz-parts/`) |
+| `quiz-parts/19xx.json` | Three exam questions per act |
 | `tools/validate.js` | Content checker |
+| `tools/build-quiz.js` | Builds and checks `quiz.js` |
 
 ## Megjegyzés / Note
 
