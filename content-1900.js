@@ -412,7 +412,7 @@ const ACTS = [
     end: {
       title: { hu: `Összesítés – 1899`, en: `The year in review – 1899` },
       lead: { hu: `Az 1899-es év sporteseményeket még nem, annál több szervező- és építőmunkát hozott: egyre több tagot és az első pályát, ahol megkezdődhettek a rendszeres edzések.`, en: `1899 brought no sporting results yet, but plenty of organising and building: more and more members, and a first ground where regular training could begin.` },
-      next: { hu: `Tovább: II. felvonás – 1900 →`, en: `On to Act II – 1900 →` },
+
     },
   },
   {

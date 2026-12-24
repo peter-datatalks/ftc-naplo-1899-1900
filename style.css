@@ -359,3 +359,23 @@ canvas { width: 100%; height: auto; display: block; touch-action: none; }
 @media (max-width: 560px) { .keepsake { float: none; width: 100%; margin: 0 0 12px; transform: none; } }
 .card .thumb { margin: -2px 0 8px; }
 .card .thumb svg { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; border-radius: 2px; }
+
+/* Photos from the diary PDFs */
+.plate.photo { background: var(--paper-2); box-shadow: 3px 4px 0 rgba(42,38,32,.14); border-radius: 2px; }
+.plate.photo img { display: block; width: 100%; max-height: 420px; object-fit: contain; background: #e9e0c8; border-radius: 2px 2px 0 0; filter: sepia(.15); }
+.plate.photo figcaption { position: static; display: block; padding: 6px 10px 8px; font-size: 13px; background: none; border-top: 1px solid var(--line); }
+.plate.photo .credit { color: var(--muted, #6b6253); white-space: nowrap; }
+.plate.photo.small img { max-height: none; aspect-ratio: 16 / 7; object-fit: cover; object-position: center 30%; border-radius: 0; }
+.plate.photo.small figcaption { display: none; }
+.plate.photo.small { box-shadow: none; }
+.keepsake.facsimile img { display: block; width: 100%; height: auto; box-shadow: 3px 4px 0 rgba(42,38,32,.18); background: #efe6cc; }
+.card .thumb img { display: block; width: 100%; aspect-ratio: 8 / 3; object-fit: cover; object-position: center 30%; border-radius: 2px; filter: sepia(.15); }
+.arch-group { margin: 14px 0 0; border-top: 1px solid var(--line); padding-top: 6px; }
+.arch-group summary { cursor: pointer; list-style: revert; font-size: 19px; font-weight: 700; }
+.arch-group summary small { font-weight: 400; color: var(--muted, #6b6253); margin-left: 6px; }
+.acts { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+.act-card h3 { font-size: 22px; }
+
+.gap-note { font-style: italic; color: var(--muted, #6b6253); margin: 6px 0 14px; }
+.act-gap { grid-column: 1 / -1; text-align: center; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); padding: 4px 0; }
+.act-gap .gap-note { margin: 4px 0; }

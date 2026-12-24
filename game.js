@@ -28,6 +28,9 @@
     const m = Math.hypot(ax, ay) || 1; return [ax / m, ay / m];
   };
   const TOTAL = ACTS.reduce((n, a) => n + a.scenes.length, 0);
+  // Title strings follow whichever years are loaded.
+  for (const L of Object.values(UI)) for (const k of ['gameTitle', 'intro']) if (L[k]) L[k] = L[k].replace('{from}', ACTS[0].year).replace('{to}', ACTS[ACTS.length - 1].year).replace('{n}', ACTS.length);
+  document.title = `${UI.hu.gameTitle} – ${UI.hu.subtitle}`;
   const act = () => ACTS[S.act] || ACTS[0];
   const scenes = () => act().scenes;
 
@@ -99,6 +102,16 @@
   }
 
   const plate = (id, alt, cls = '') => `<figure class="plate ${cls}">${ART.scene(id, esc(t(alt)))}<figcaption>${esc(u('illustration'))}</figcaption></figure>`;
+  // A photo from the diary PDFs, with its caption and credit; drawn art is the fallback.
+  const photo = (p, cls = '') => `<figure class="plate photo ${cls}"><img src="${esc(p.src)}" alt="${T(p.alt || p.caption)}" loading="lazy" decoding="async"><figcaption>${T(p.caption)} <span class="credit">${esc(u('photoCredit'))}</span></figcaption></figure>`;
+  const scenePlate = (sc, cls = '') => sc.photo ? photo(sc.photo, cls) : plate(sc.art || sc.id, sc.alt, cls);
+  const actPlate = (a, cls = '') => a.coverPhoto ? photo(a.coverPhoto, cls) : plate(a.cover, a.title, cls);
+  const gapNote = (a, b) => {
+    if (!b || b.year <= a.year + 1) return '';
+    const from = a.year + 1, to = b.year - 1, yrs = from === to ? `${from}` : `${from}–${to}`;
+    return `<p class="gap-note">${esc(u('gapNote').replace('{years}', yrs))}</p>`;
+  };
+  const nextLabel = (e, n) => e.next ? T(e.next) : `${esc(u('onTo'))} ${T(n.num)} – ${n.year} →`;
 
   function renderTitle() {
     $('#page').innerHTML = `
@@ -110,9 +123,9 @@
         <div class="ribbon" aria-hidden="true"><i></i><i></i></div>
         <p class="cover-intro">${esc(u('intro'))}</p>
         <h2 class="acts-h">${esc(u('chooseAct'))}</h2>
-        <div class="acts">${ACTS.map((a, i) => `
+        <div class="acts">${ACTS.map((a, i) => `${i > 0 && a.year > ACTS[i - 1].year + 1 ? `<div class="act-gap">${gapNote(ACTS[i - 1], a)}</div>` : ''}
           <article class="act-card">
-            ${plate(a.cover, a.title, 'small')}
+            ${actPlate(a, 'small')}
             <div class="act-body">
               <div class="act-num">${T(a.num)} · ${a.year}</div>
               <h3>${T(a.title)}</h3>
@@ -136,7 +149,7 @@
     $('#page').innerHTML = `
       <article class="entry">
         <div class="pageno">${T(act().num)} · ${S.scene + 1} / ${scenes().length}</div>
-        ${plate(sc.id, sc.alt)}
+        ${scenePlate(sc)}
         <div class="date">${T(sc.date)}</div>
         <h2>${T(sc.title)}</h2>
         <div class="body">${t(sc.body).map(p => `<p>${esc(p)}</p>`).join('')}</div>
@@ -163,7 +176,7 @@
         <aside class="reveal">
           <div class="reveal-kicker">${esc(u('reveal'))}</div>
           <div class="clip">
-            ${ART.has(sc.id) ? `<figure class="keepsake">${ART.keepsake(sc.id, esc(`${u('illustration')}: ${t(sc.card)}`))}<figcaption>${esc(u('illustration'))}</figcaption></figure>` : ''}
+            ${sc.clip ? `<figure class="keepsake facsimile"><img src="${esc(sc.clip.src)}" alt="${T(sc.clip.alt)}" loading="lazy"><figcaption>${esc(u('clipping'))}</figcaption></figure>` : ART.has(sc.id) ? `<figure class="keepsake">${ART.keepsake(sc.id, esc(`${u('illustration')}: ${t(sc.card)}`))}<figcaption>${esc(u('illustration'))}</figcaption></figure>` : ''}
             <h3>${T(sc.card)}</h3>
             <p>${T(sc.reveal.text)}</p>
             ${sourcesHTML(sc.reveal.sources)}
@@ -212,9 +225,9 @@
         </div>
         ${e.facts ? `<div class="facts"><h3>${esc(u('seasonFacts'))}</h3><ul>${t(e.facts).map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
         ${nextAct
-          ? `${plate(nextAct.cover, nextAct.title, 'teaser-plate')}<div class="teaser"><h3>${T(nextAct.num)} – ${nextAct.year}: ${T(nextAct.title)}</h3><p>${T(nextAct.blurb)}</p></div>
-             <div class="row center"><button class="btn ghost" id="endArch" type="button">${esc(u('archive'))}</button><button class="btn" id="nextAct" type="button">${T(e.next)}</button></div>`
-          : `<div class="teaser"><h3>${T(e.teaser)}</h3><p>${T(e.teaserText)}</p></div>
+          ? `${gapNote(a, nextAct)}${actPlate(nextAct, 'teaser-plate')}<div class="teaser"><h3>${T(nextAct.num)} – ${nextAct.year}: ${T(nextAct.title)}</h3><p>${T(nextAct.blurb)}</p></div>
+             <div class="row center"><button class="btn ghost" id="endArch" type="button">${esc(u('archive'))}</button><button class="btn" id="nextAct" type="button">${nextLabel(e, nextAct)}</button></div>`
+          : `<div class="teaser"><h3>${e.teaser ? T(e.teaser) : esc(u('moreSoonH'))}</h3><p>${e.teaserText ? T(e.teaserText) : esc(u('moreSoon'))}</p></div>
              <div class="row center"><button class="btn ghost" id="endArch" type="button">${esc(u('archive'))}</button><button class="btn" id="toCover" type="button">${esc(u('backToCover'))}</button></div>`}
         <p class="fine">${esc(u('disclaimer'))}</p>
       </section>`;
@@ -229,11 +242,11 @@
     m.innerHTML = `
       <div class="modal-card" role="dialog" aria-modal="true" aria-label="${esc(u('archive'))}">
         <div class="modal-head"><h2>${esc(u('archive'))}</h2><button class="btn ghost small" id="closeArch" type="button">${esc(u('close'))}</button></div>
-        ${ACTS.map(a => `<h3 class="arch-act">${T(a.num)} · ${a.year} · ${T(a.title)}</h3>
+        ${ACTS.map((a, i) => `<details class="arch-group" ${i === S.act ? 'open' : ''}><summary class="arch-act">${T(a.num)} · ${a.year} · ${T(a.title)} <small>${a.scenes.filter(sc => S.cards.includes(sc.id)).length}/${a.scenes.length}</small></summary>
         <ol class="cards">${a.scenes.map(sc => S.cards.includes(sc.id)
-          ? `<li class="card"><div class="thumb" aria-hidden="true">${ART.scene(sc.id, '')}</div><div class="date">${T(sc.date)}</div><h3>${T(sc.card)}</h3><p>${T(sc.reveal.text)}</p>${sourcesHTML(sc.reveal.sources)}</li>`
+          ? `<li class="card"><div class="thumb" aria-hidden="true">${sc.photo ? `<img src="${esc(sc.photo.src)}" alt="" loading="lazy">` : ART.scene(sc.art || sc.id, '')}</div><div class="date">${T(sc.date)}</div><h3>${T(sc.card)}</h3><p>${T(sc.reveal.text)}</p>${sourcesHTML(sc.reveal.sources)}</li>`
           : `<li class="card locked"><div class="date">${T(sc.date)}</div><h3>· · ·</h3><p>${esc(u('locked'))}</p></li>`).join('')}
-        </ol>`).join('')}
+        </ol></details>`).join('')}
       </div>`;
     m.hidden = false;
     $('#closeArch').onclick = closeArchive;
@@ -810,10 +823,11 @@
         sb.innerHTML = `<s>${esc(it.printed)}</s> ${esc(it.fixed)}`; sb.classList.add('solved'); sb.disabled = true;
         $('#dq .inline-reply', el).textContent = lang === 'hu' ? 'Megvan!' : 'Got it!';
         if (solved.size === play.items.length) {
+          const n = play.items.length, az = n === 1 || n === 5 ? 'az' : 'a';
           done(mistakes === 0
-            ? bi(`Mind a négy rejtélyt elsőre megfejtetted – igazi krónikás vagy!`, `You solved all four first time – a true chronicler!`)
-            : bi(`Mind a négy név a helyére került (${mistakes} téves tipp után).`, `All four names are sorted (after ${mistakes} wrong guesses).`),
-            { goodwill: Math.max(0, 4 - mistakes) });
+            ? bi(`Mind ${az} ${n} rejtélyt elsőre megfejtetted – igazi krónikás vagy!`, `You solved all ${n} first time – a true chronicler!`)
+            : bi(`Mind ${az} ${n} név a helyére került (${mistakes} téves tipp után).`, `All ${n} names are sorted (after ${mistakes} wrong guess${mistakes === 1 ? '' : 'es'}).`),
+            { goodwill: Math.max(0, n - mistakes) });
         } else {
           const next = play.items.findIndex((_, k) => !solved.has(k));
           const nb = document.createElement('button'); nb.className = 'btn small'; nb.type = 'button';
