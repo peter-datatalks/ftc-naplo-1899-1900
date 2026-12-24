@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1918,
+    "scene": "y1918-peace",
+    "q": { "hu": "Melyik klubbal kötött békét az FTC az 1918 áprilisi békeokmányban?", "en": "Which club did the FTC make peace with in the peace document of April 1918?" },
+    "a": { "hu": "MTK", "en": "MTK" },
+    "wrong": [
+      { "hu": "MAC", "en": "MAC" },
+      { "hu": "BTC", "en": "BTC" },
+      { "hu": "UTE", "en": "UTE" }
+    ],
+    "why": { "hu": "Mindkét klub visszavonta a kapcsolat megszakításáról hozott határozatát, és április 5-én az MLSZ feloldotta az FTC kizárását.", "en": "Both clubs rescinded their decisions to break off relations, and on 5 April the federation annulled the FTC's expulsion." }
+  },
+  {
+    "year": 1918,
+    "scene": "y1918-second",
+    "q": { "hu": "Hányadik lett az FTC a kizárással is terhelt 1917/18-as hadibajnokságban?", "en": "Where did the FTC finish in the 1917/18 war championship, despite its expulsion?" },
+    "a": { "hu": "Második", "en": "Second" },
+    "wrong": [
+      { "hu": "Első", "en": "First" },
+      { "hu": "Harmadik", "en": "Third" },
+      { "hu": "Negyedik", "en": "Fourth" }
+    ],
+    "why": { "hu": "Az utolsó fordulóban az UTE elleni 5:0-val az FTC második lett, és a negyedik hely után újra dobogóra állt.", "en": "A 5–0 win over UTE in the final round gave the FTC second place, back on the podium after the previous year's fourth." }
+  },
+  {
+    "year": 1918,
+    "scene": "y1918-wenk",
+    "q": { "hu": "Melyik számban szerezte Wenk János az FTC úszósportjának első országos bajnoki címét?", "en": "In which event did János Wenk win the FTC's first ever national swimming title?" },
+    "a": { "hu": "200 m mellúszás", "en": "200 m breaststroke" },
+    "wrong": [
+      { "hu": "100 m gyorsúszás", "en": "100 m freestyle" },
+      { "hu": "200 m hátúszás", "en": "200 m backstroke" },
+      { "hu": "400 m gyorsúszás", "en": "400 m freestyle" }
+    ],
+    "why": { "hu": "Wenk 200 m mellen nyert, majd négy góllal a vízilabdacsapatot is bajnoki címre vezette (FTC–MAFC 7:1).", "en": "Wenk won the 200 m breaststroke, then scored four to lead the water polo team to the title (FTC 7–1 MAFC)." }
+  }
+]

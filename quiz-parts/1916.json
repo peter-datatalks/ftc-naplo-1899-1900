@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1916,
+    "scene": "y1916-vaslabda",
+    "q": { "hu": "Melyik csapat vonult le a pályáról a Húsvéti Vaslabda elődöntőjében, 3:1-es FTC-vezetésnél?", "en": "Which team walked off in the Easter Iron Ball semi-final with the FTC 3–1 up?" },
+    "a": { "hu": "MAC", "en": "MAC" },
+    "wrong": [
+      { "hu": "Törekvés", "en": "Törekvés" },
+      { "hu": "BTC", "en": "BTC" },
+      { "hu": "Vasas", "en": "Vasas" }
+    ],
+    "why": { "hu": "A régi rivális MAC a 26. percben egy ítélet miatt levonult, így az FTC jutott a Vaslabda döntőjébe.", "en": "The old rivals MAC walked off over a decision in the 26th minute, so the FTC reached the Iron Ball final." }
+  },
+  {
+    "year": 1916,
+    "scene": "y1916-pataky",
+    "q": { "hu": "Hol raboskodott hadifogolyként Pataky Mihály, az FTC középcsatára?", "en": "Where was the FTC centre-forward Mihály Pataky held as a prisoner of war?" },
+    "a": { "hu": "Novo-Nyikolajevszkben (Novoszibirszk)", "en": "Novo-Nikolayevsk (Novosibirsk)" },
+    "wrong": [
+      { "hu": "Omszkban", "en": "Omsk" },
+      { "hu": "Tomszkban", "en": "Tomsk" },
+      { "hu": "Irkutszkban", "en": "Irkutsk" }
+    ],
+    "why": { "hu": "A mai Novoszibirszkben a magyar tisztek csapata 5:1-re is legyőzte az osztrákokat; Pataky gólt lőtt.", "en": "In today's Novosibirsk the Hungarian officers' team also beat the Austrians 5–1, with Pataky scoring." }
+  },
+  {
+    "year": 1916,
+    "scene": "y1916-walkers",
+    "q": { "hu": "Milyen számot rendeztek 1916 szeptemberében az OTE versenyén először magyar sportversenyen?", "en": "Which event did the OTE meeting stage in September 1916 for the first time in Hungary?" },
+    "a": { "hu": "Kézigránát-hajítást", "en": "Hand-grenade throwing" },
+    "wrong": [
+      { "hu": "Gyaloglóváltót", "en": "A walking relay" },
+      { "hu": "Egyórás gyaloglást", "en": "A one-hour walk" },
+      { "hu": "Mezei váltófutást", "en": "A cross-country relay" }
+    ],
+    "why": { "hu": "A háború az OTE versenyén is látszott: a 3000 m-es gyaloglás katonai felszerelésben ment, ősszel kézigránát-hajítás is volt.", "en": "The war showed at the OTE meetings: the 3,000 m walk was in military kit, and in autumn came hand-grenade throwing." }
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1914,
+    "scene": "y1914-spain",
+    "q": { "hu": "Melyik spanyol csapatot verte meg 6:1-re az FTC 1914 újévén San Sebastiánban?", "en": "Which Spanish club did the FTC beat 6–1 on New Year's Day 1914 in San Sebastián?" },
+    "a": { "hu": "Real Sociedad", "en": "Real Sociedad" },
+    "wrong": [
+      { "hu": "FC Barcelona", "en": "FC Barcelona" },
+      { "hu": "Real Madrid", "en": "Real Madrid" },
+      { "hu": "Sevilla FC", "en": "Sevilla FC" }
+    ],
+    "why": { "hu": "A Real Sociedad elleni 6:1 volt a magyar és a spanyol sport első találkozása; Schlosser ötször talált be.", "en": "The 6–1 win over Real Sociedad was the first meeting of Hungarian and Spanish sport; Schlosser scored five." }
+  },
+  {
+    "year": 1914,
+    "scene": "y1914-burnley",
+    "q": { "hu": "Milyen eredménnyel győzte le az FTC 1914 májusában az angol kupagyőztes Burnley-t?", "en": "By what score did the FTC beat the English Cup winners Burnley in May 1914?" },
+    "a": { "hu": "3:1", "en": "3–1" },
+    "wrong": [
+      { "hu": "2:0", "en": "2–0" },
+      { "hu": "4:1", "en": "4–1" },
+      { "hu": "2:1", "en": "2–1" }
+    ],
+    "why": { "hu": "Az FTC 3:1-re nyert: a nemrég műtött Schlosser Imre kétszer, dr. Borbás Gáspár egyszer volt eredményes.", "en": "The FTC won 3–1: Imre Schlosser, recently operated on, scored twice and Dr Gáspár Borbás once." }
+  },
+  {
+    "year": 1914,
+    "scene": "y1914-christmas",
+    "q": { "hu": "Mi került 1914 karácsonyán Ungár Gyula kapus frontra küldött csomagjába, mert levelében hiányolta?", "en": "What went into goalkeeper Gyula Ungár's 1914 Christmas parcel at the front, as he had said he missed it?" },
+    "a": { "hu": "Egy futball-labda", "en": "A football" },
+    "wrong": [
+      { "hu": "Egy pár futballcipő", "en": "A pair of football boots" },
+      { "hu": "Egy zöld-fehér sál", "en": "A green-and-white scarf" },
+      { "hu": "Egy csapatfotó", "en": "A team photograph" }
+    ],
+    "why": { "hu": "December 15-én az FTC vezetői karácsonyi csomagot küldtek a frontra; Ungár Gyuláéba labda is került.", "en": "On 15 December the FTC's leaders posted Christmas parcels to the front; Gyula Ungár's included a football." }
+  }
+]

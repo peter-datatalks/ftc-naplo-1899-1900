@@ -1,0 +1,26 @@
+[
+  {
+    "year": 1910,
+    "scene": "y1910-bandy",
+    "q": { "hu": "Ki állt kapuba az FTC 1910-ben alakult bandycsapatában (labdás jéghoki)?", "en": "Who kept goal in the FTC's bandy (ice hockey with a ball) team, formed in 1910?" },
+    "a": { "hu": "Schlosser Imre", "en": "Imre Schlosser" },
+    "wrong": [ { "hu": "Fritz Alajos", "en": "Alajos Fritz" }, { "hu": "Manglitz Ferenc", "en": "Ferenc Manglitz" }, { "hu": "Borbás Gáspár", "en": "Gáspár Borbás" } ],
+    "why": { "hu": "A bandycsapatot a futballisták alkották: Rumbold, Dongó, Weinber, Weisz Ferenc, Koródy – és a kapuban Schlosser Imre.", "en": "The bandy team was made up of footballers: Rumbold, Dongó, Weinber, Ferenc Weisz, Koródy – and Imre Schlosser in goal." }
+  },
+  {
+    "year": 1910,
+    "scene": "y1910-stadium",
+    "q": { "hu": "Hogyan teremtették elő 1910-ben az új Üllői úti pálya építésének költségét?", "en": "How was the money for building the new Üllői út ground raised in 1910?" },
+    "a": { "hu": "Részvényeket jegyeztek a Versenypálya Rt.-ben", "en": "Shares were sold in a ground company" },
+    "wrong": [ { "hu": "A főváros fizette ki", "en": "The city paid for it" }, { "hu": "Egy miniszter adományozta", "en": "A minister donated it" }, { "hu": "Az MLSZ adott rá kölcsönt", "en": "The football federation lent it" } ],
+    "why": { "hu": "A Ferencvárosi Versenypálya Rt. részvényeiből egy hónap alatt több mint 100 ezer koronát jegyeztek; a legnagyobb részvényes dr. Helvey Tivadar volt.", "en": "Over 100,000 korona of shares in the Ferencváros Racecourse Company were subscribed in a month; Dr Tivadar Helvey held the most." }
+  },
+  {
+    "year": 1910,
+    "scene": "y1910-barnsley",
+    "q": { "hu": "Melyik angol profi csapatot győzte le az FTC 2:1-re 1910 pünkösdhétfőjén?", "en": "Which English professional club did the FTC beat 2–1 on Whit Monday 1910?" },
+    "a": { "hu": "A Barnsleyt", "en": "Barnsley" },
+    "wrong": [ { "hu": "A Manchester Unitedet", "en": "Manchester United" }, { "hu": "A Surrey Wandererst", "en": "Surrey Wanderers" }, { "hu": "A Newcastle Unitedet", "en": "Newcastle United" } ],
+    "why": { "hu": "Az angol kupadöntős Barnsley előtte a BTC-t 5:1-re, az MTK-t 7:0-ra verte – az FTC győzelmére egész Európa felkapta a fejét.", "en": "Cup finalists Barnsley had beaten BTC 5–1 and MTK 7–0 – the FTC's win made all of football-loving Europe sit up." }
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "year": 1905,
+    "scene": "y1905-scandal",
+    "q": { "hu": "Melyik csapatot hirdették ki 1906 májusában az 1905. évi bajnoknak, mielőtt a cím az FTC-é lett?", "en": "Which team was declared 1905 champions in May 1906, before the title went to the FTC?" },
+    "a": { "hu": "A Postást", "en": "Postás" },
+    "wrong": [ { "hu": "Az MTK-t", "en": "MTK" }, { "hu": "A BTC-t", "en": "BTC" }, { "hu": "A 33 FC-t", "en": "33 FC" } ],
+    "why": { "hu": "Az első magyar bundaügy után a Postást előbb bajnoknak hirdették, de 1906. július 27-én a rendkívüli közgyűlés az FTC-nek ítélte a címet.", "en": "After Hungary's first match-fixing scandal Postás were declared champions, but on 27 July 1906 a general meeting gave the title to the FTC." }
+  },
+  {
+    "year": 1905,
+    "scene": "y1905-vaczi",
+    "q": { "hu": "Hol győzte le Váczi Imre 1905-ben Schwarzot, a németek világhírű mellúszóját?", "en": "Where did Imre Váczi beat Schwarz, Germany's world-famous breaststroke swimmer, in 1905?" },
+    "a": { "hu": "Abbáziában", "en": "In Abbazia" },
+    "wrong": [ { "hu": "Prágában", "en": "In Prague" }, { "hu": "Berlinben", "en": "In Berlin" }, { "hu": "Velencében", "en": "In Venice" } ],
+    "why": { "hu": "Váczi 100 méternél érte utol Schwarzot, és két testhosszal győzött – ez a siker a világ legjobb mellúszói közé emelte.", "en": "Váczi caught Schwarz at 100 metres and won by two body lengths – a win that placed him among the world's best breaststroke swimmers." }
+  },
+  {
+    "year": 1905,
+    "scene": "y1905-beran",
+    "q": { "hu": "Melyik FTC-játékost, az első csapat kapitányát gyászolta a klub 1905 augusztusában?", "en": "Which FTC player, captain of the first team, did the club mourn in August 1905?" },
+    "a": { "hu": "Berán Józsefet", "en": "József Berán" },
+    "wrong": [ { "hu": "Bródy Sándort", "en": "Sándor Bródy" }, { "hu": "Weisz Ferencet", "en": "Ferenc Weisz" }, { "hu": "Gorszky Tivadart", "en": "Tivadar Gorszky" } ],
+    "why": { "hu": "Berán József, az első csapat kapitánya és a választmány tagja 1905. augusztus 14-én, mindössze 22 évesen hunyt el.", "en": "József Berán, captain of the first team and a committee member, died on 14 August 1905, aged only 22." }
+  }
+]

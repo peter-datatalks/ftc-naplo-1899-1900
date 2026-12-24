@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1904,
+    "scene": "y1904-btc",
+    "q": { "hu": "Milyen eredménnyel győzte le az FTC története során először a BTC-t, 1904 februárjában?", "en": "By what score did the FTC beat BTC for the first time in its history, in February 1904?" },
+    "a": { "hu": "2:0", "en": "2–0" },
+    "wrong": [
+      { "hu": "1:0", "en": "1–0" },
+      { "hu": "3:1", "en": "3–1" },
+      { "hu": "2:1", "en": "2–1" }
+    ],
+    "why": { "hu": "Megtört a jég: Lissauer egy 25 méteres lövéssel, majd Borbás egyedül lefutva szerezte a gólokat a Millenárison.", "en": "The ice was broken at the Millenáris: Lissauer scored with a 25-metre shot, then Borbás ran through alone." }
+  },
+  {
+    "year": 1904,
+    "scene": "y1904-borbas",
+    "q": { "hu": "Melyik FTC-balszélső nyerte meg különedzés nélkül a 100 és a 200 métert az 1904-es olimpiai próbaversenyen?", "en": "Which FTC left winger won the 100 and 200 metres at the 1904 Olympic trial without special training?" },
+    "a": { "hu": "Borbás Gáspár", "en": "Gáspár Borbás" },
+    "wrong": [
+      { "hu": "Manglitz Ferenc", "en": "Ferenc Manglitz" },
+      { "hu": "Pokorny József", "en": "József Pokorny" },
+      { "hu": "Bródy Sándor", "en": "Sándor Bródy" }
+    ],
+    "why": { "hu": "Borbás Gáspár 12 másodperccel nyerte a 100 métert; a St. Louis-i útja végül édesapja miatt maradt el.", "en": "Gáspár Borbás won the 100 metres in 12 seconds; his trip to St. Louis fell through in the end because of his father." }
+  },
+  {
+    "year": 1904,
+    "scene": "y1904-final",
+    "q": { "hu": "Melyik csapat lett 1904-ben bajnok, egy ponttal az FTC előtt?", "en": "Which club won the 1904 title, one point ahead of the FTC?" },
+    "a": { "hu": "Az MTK", "en": "MTK" },
+    "wrong": [
+      { "hu": "A BTC", "en": "BTC" },
+      { "hu": "A 33 FC", "en": "33 FC" },
+      { "hu": "A MAC", "en": "MAC" }
+    ],
+    "why": { "hu": "Az utolsó fordulóban a BTC 2:0-ra legyőzte az FTC-t, így – a zöld asztalnál is megsegítve – egy ponttal az MTK lett a bajnok.", "en": "BTC beat the FTC 2–0 in the last round, so MTK – helped at the green table too – were champions by a point." }
+  }
+]

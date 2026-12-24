@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1901,
+    "scene": "y1901-mlsz",
+    "q": { "hu": "Mi alakult meg 1901. január 19-én az FTC vezetőinek kezdeményezésére?", "en": "What was founded on 19 January 1901 on the initiative of the FTC's leaders?" },
+    "a": { "hu": "A Magyar Labdarúgók Szövetsége (MLSZ)", "en": "The Hungarian Football Federation (MLSZ)" },
+    "wrong": [
+      { "hu": "Az Országos Tornaszövetség", "en": "The National Gymnastics Federation" },
+      { "hu": "A Kerékpáros Szövetség", "en": "The Cycling Federation" },
+      { "hu": "A Magyar Úszó Egyesület (MUE)", "en": "The Hungarian Swimming Association (MUE)" }
+    ],
+    "why": { "hu": "Az MLSZ alapszabály-tervezetét az FTC első kapitánya, Horváth Ferenc állította össze, aki főtitkárként a legtöbb szavazatot kapta.", "en": "The federation's draft statutes were written by the FTC's first captain, Ferenc Horváth, who joined its board with the most votes." }
+  },
+  {
+    "year": 1901,
+    "scene": "y1901-bsc",
+    "q": { "hu": "Milyen eredménnyel szerezte meg az FTC első bajnoki győzelmét a BSC ellen 1901 júniusában?", "en": "By what score did the FTC win its first league match, against BSC in June 1901?" },
+    "a": { "hu": "5:1", "en": "5–1" },
+    "wrong": [
+      { "hu": "2:1", "en": "2–1" },
+      { "hu": "3:0", "en": "3–0" },
+      { "hu": "10:2", "en": "10–2" }
+    ],
+    "why": { "hu": "Erős szélben az FTC az első félidőben hármat, a másodikban még kettőt lőtt: 5:1 – fölényes első bajnoki győzelem.", "en": "In a strong wind the FTC scored three before the break and two more after it: 5–1, an emphatic first league win." }
+  },
+  {
+    "year": 1901,
+    "scene": "y1901-playoff",
+    "q": { "hu": "Ki lőtte a bajnokság első fejesgólját az 1901. decemberi, 10:2-es osztályozón?", "en": "Who scored the championship's first headed goal, in the 10–2 play-off in December 1901?" },
+    "a": { "hu": "Berán József csapatkapitány", "en": "Captain József Berán" },
+    "wrong": [
+      { "hu": "Horváth Ferenc", "en": "Ferenc Horváth" },
+      { "hu": "Manglitz Ferenc", "en": "Ferenc Manglitz" },
+      { "hu": "Braun József", "en": "József Braun" }
+    ],
+    "why": { "hu": "A tudósító kisebbfajta szenzációként tálalta, hogy Berán József fejjel talált be – ez volt az első fejesgól a bajnokságban.", "en": "The reporter presented it as a minor sensation: József Berán scored with his head, the first headed goal in the championship." }
+  }
+]

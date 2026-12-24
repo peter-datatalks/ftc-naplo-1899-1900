@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1903,
+    "scene": "y1903-mtk",
+    "q": { "hu": "Milyen eredménnyel verte az FTC az MTK-t 1903. november 22-én, a bajnokavató mérkőzésen?", "en": "By what score did the FTC beat MTK on 22 November 1903, the day the title was won on the pitch?" },
+    "a": { "hu": "3:0", "en": "3–0" },
+    "wrong": [
+      { "hu": "1:0", "en": "1–0" },
+      { "hu": "2:1", "en": "2–1" },
+      { "hu": "5:1", "en": "5–1" }
+    ],
+    "why": { "hu": "Viharban, gól nélküli első félidő után Weisz kétszer, Pokorny egyszer talált be: 3:0.", "en": "In a storm, after a goalless first half, Weisz scored twice and Pokorny once: 3–0." }
+  },
+  {
+    "year": 1903,
+    "scene": "y1903-silverball",
+    "q": { "hu": "Melyik vándordíjat nyerte el az FTC 1903 decemberében, a 33 FC elleni 3:0-s győzelemmel?", "en": "Which challenge trophy did the FTC win in December 1903, beating 33 FC 3–0?" },
+    "a": { "hu": "Az Ezüstlabdát", "en": "The Silver Ball" },
+    "wrong": [
+      { "hu": "A Challenge Cupot", "en": "The Challenge Cup" },
+      { "hu": "A Szövetségi-díjat", "en": "The Federation Prize" },
+      { "hu": "A Húsvéti-serleget", "en": "The Easter Cup" }
+    ],
+    "why": { "hu": "Polónyi Géza képviselő vándordíja, az Ezüstlabda a Magyar Kupa elődjének is felfogható – az FTC első kiírását nyerte meg.", "en": "MP Géza Polónyi's Silver Ball, a forerunner of the Hungarian Cup – the FTC won it at the first attempt." }
+  },
+  {
+    "year": 1903,
+    "scene": "y1903-tennis",
+    "q": { "hu": "Melyik sportágban versenyezhettek először nők az FTC-ben, 1903-ban?", "en": "In which sport could women first compete at the FTC, in 1903?" },
+    "a": { "hu": "Teniszben", "en": "Tennis" },
+    "wrong": [
+      { "hu": "Úszásban", "en": "Swimming" },
+      { "hu": "Atlétikában", "en": "Athletics" },
+      { "hu": "Korcsolyázásban", "en": "Skating" }
+    ],
+    "why": { "hu": "Az Üllői út 41. alatti teniszpályán rendezett első házi versenyen Merényi Mariska, Mátrai Irma és Berán Vilma is indult.", "en": "At the first members' tournament on the Üllői út 41 court, Mariska Merényi, Irma Mátrai and Vilma Berán took part." }
+  }
+]

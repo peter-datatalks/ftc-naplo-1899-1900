@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1900,
+    "scene": "firstmatch",
+    "q": { "hu": "Ki ellen játszotta az FTC története első labdarúgó-mérkőzését 1900. március 25-én?", "en": "Who did the FTC play in its first ever football match, on 25 March 1900?" },
+    "a": { "hu": "Az Óbudai TE ellen", "en": "Óbudai TE" },
+    "wrong": [
+      { "hu": "A BTC ellen", "en": "BTC" },
+      { "hu": "Az Ujpesti FC ellen", "en": "Ujpesti FC" },
+      { "hu": "Az MFC ellen", "en": "MFC" }
+    ],
+    "why": { "hu": "Az FTC elvesztette első mérkőzését az Óbudai TE ellen, de egy héten belül, március 31-én megszületett az első győzelem is.", "en": "The FTC lost its first match, against Óbudai TE, but within a week, on 31 March, came its first win." }
+  },
+  {
+    "year": 1900,
+    "scene": "thompson",
+    "q": { "hu": "Ki volt az FTC első „idegenlégiósa” 1900-ban?", "en": "Who was the FTC's first foreign player, in 1900?" },
+    "a": { "hu": "James Walker Thompson", "en": "James Walker Thompson" },
+    "wrong": [
+      { "hu": "Horváth Ferenc", "en": "Ferenc Horváth" },
+      { "hu": "Braun József", "en": "József Braun" },
+      { "hu": "Heimbach Kálmán", "en": "Kálmán Heimbach" }
+    ],
+    "why": { "hu": "James Walker Thompson Pesten élő angol nyelvtanár volt; márciusban lépett ki a BTC-ből, és áprilistól játszott az FTC-ben.", "en": "James Walker Thompson was an English teacher living in Pest; he left BTC in March and played for the FTC from April." }
+  },
+  {
+    "year": 1900,
+    "scene": "derby",
+    "q": { "hu": "Hogyan végződött 1900. december 23-án az első derbi, az FTC – Ujpesti FC mérkőzés?", "en": "How did the first derby, FTC v Ujpesti FC on 23 December 1900, end?" },
+    "a": { "hu": "2:1 az FTC javára", "en": "2–1 to the FTC" },
+    "wrong": [
+      { "hu": "1:1", "en": "1–1" },
+      { "hu": "1:2 az Ujpest javára", "en": "1–2 to Ujpest" },
+      { "hu": "3:0 az FTC javára", "en": "3–0 to the FTC" }
+    ],
+    "why": { "hu": "Az FTC 2:1-re nyert – ez volt a mai derbik történetének első mérkőzése.", "en": "The FTC won 2–1 – the first match in the history of today's derby." }
+  }
+]

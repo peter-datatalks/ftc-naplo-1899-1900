@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1902,
+    "scene": "y1902-oxford",
+    "q": { "hu": "Mennyire kapott ki az FTC 1902 márciusában az Oxford University AFC-től?", "en": "By what score did the FTC lose to Oxford University AFC in March 1902?" },
+    "a": { "hu": "0:16", "en": "0–16" },
+    "wrong": [
+      { "hu": "0:5", "en": "0–5" },
+      { "hu": "1:9", "en": "1–9" },
+      { "hu": "0:13", "en": "0–13" }
+    ],
+    "why": { "hu": "Az oxfordi egyetemisták 16:0-ra nyertek – ez az FTC történetének addigi és azóta is legnagyobb veresége.", "en": "The Oxford students won 16–0 – the heaviest defeat in the FTC's history, then and since." }
+  },
+  {
+    "year": 1902,
+    "scene": "y1902-matyasfold",
+    "q": { "hu": "Ki állította fel a klub történetének első országos csúcsát 1902-ben, Mátyásföldön?", "en": "Who set the club's first ever national record, at Mátyásföld in 1902?" },
+    "a": { "hu": "Manglitz Ferenc gyalogló", "en": "Ferenc Manglitz, the walker" },
+    "wrong": [
+      { "hu": "Püspöky Sándor kerékpáros", "en": "Sándor Püspöky, the cyclist" },
+      { "hu": "Borbás Gáspár sprinter", "en": "Gáspár Borbás, the sprinter" },
+      { "hu": "Stefanovits János kerékpáros", "en": "János Stefanovits, the cyclist" }
+    ],
+    "why": { "hu": "Manglitz Ferenc 16 perc 24 másodperccel nyerte a 3218 méteres gyaloglást; novemberben Ausztria-Magyarország bajnoka is lett.", "en": "Ferenc Manglitz won the 3,218-metre walk in 16 min 24 s; in November he also became Austro-Hungarian champion." }
+  },
+  {
+    "year": 1902,
+    "scene": "y1902-bsc",
+    "q": { "hu": "Hányadik helyen végzett az FTC az 1902-es bajnokságban?", "en": "Where did the FTC finish in the 1902 championship?" },
+    "a": { "hu": "A 2. helyen", "en": "Second" },
+    "wrong": [
+      { "hu": "Az 1. helyen, bajnokként", "en": "First, as champions" },
+      { "hu": "A 3. helyen", "en": "Third" },
+      { "hu": "A 4. helyen", "en": "Fourth" }
+    ],
+    "why": { "hu": "Az utolsó fordulóban 4:0-ra verte a BSC-t, így a bajnok BTC mögött megszerezte a bajnoki ezüstöt.", "en": "A 4–0 win over BSC in the last match secured second place, behind champions BTC." }
+  }
+]

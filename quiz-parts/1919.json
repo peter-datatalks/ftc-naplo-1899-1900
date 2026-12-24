@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1919,
+    "scene": "y1919-decider",
+    "q": { "hu": "Miért vonultak le az FTC játékosai a pályáról a pünkösdvasárnapi MTK elleni rangadón 1919-ben?", "en": "Why did the FTC players walk off in the Whit Sunday 1919 match against MTK?" },
+    "a": { "hu": "Lesnek tartották az MTK második gólját", "en": "They believed MTK's second goal was offside" },
+    "wrong": [
+      { "hu": "Köveket dobáltak a pályára", "en": "Stones were thrown onto the pitch" },
+      { "hu": "A nézők a bíróra rontottak", "en": "Fans attacked the referee" },
+      { "hu": "Besötétedett", "en": "Darkness had fallen" }
+    ],
+    "why": { "hu": "30 000 néző előtt az MTK 2:0-ra nyert; a második gól előtti lest a ferencvárosiak egyértelműnek látták.", "en": "MTK won 2–0 in front of 30,000; the FTC players saw the offside before the second goal as clear." }
+  },
+  {
+    "year": 1919,
+    "scene": "y1919-vienna",
+    "q": { "hu": "Melyik bécsi klubba lépett Payer Imre, miután 1919 nyarán menesztették?", "en": "Which Vienna club did Imre Payer join after being dropped in summer 1919?" },
+    "a": { "hu": "WAC", "en": "WAC" },
+    "wrong": [
+      { "hu": "Rapid", "en": "Rapid" },
+      { "hu": "Rudolfshügel", "en": "Rudolfshügel" },
+      { "hu": "Admira", "en": "Admira" }
+    ],
+    "why": { "hu": "A vérig sértett Payer a WAC-ba lépett – az FTC július 7-én éppen új klubját verte meg 4:1-re.", "en": "The deeply offended Payer joined WAC – and on 7 July the FTC beat his new club 4–1." }
+  },
+  {
+    "year": 1919,
+    "scene": "y1919-szablar",
+    "q": { "hu": "Hányadik országos bajnoki címe volt az FTC-nek Szablár Péter 30 km-es gyaloglógyőzelme?", "en": "Péter Szablár's 30 km walking title in 1919 was which national title for the FTC?" },
+    "a": { "hu": "Az 50.", "en": "The 50th" },
+    "wrong": [
+      { "hu": "A 25.", "en": "The 25th" },
+      { "hu": "A 40.", "en": "The 40th" },
+      { "hu": "A 100.", "en": "The 100th" }
+    ],
+    "why": { "hu": "Szablár mostoha körülmények között nyert – 1919-ben ez volt a harmadik címe, az FTC-nek pedig az 50. bajnoki sikere.", "en": "Szablár won in harsh conditions – his third title of 1919 and the FTC's 50th national championship." }
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1917,
+    "scene": "y1917-letter",
+    "q": { "hu": "Ki vádolta nyílt levélben professzionalizmussal az FTC-t 1917 januárjában?", "en": "Who accused the FTC of professionalism in an open letter in January 1917?" },
+    "a": { "hu": "Weinber János", "en": "János Weinber" },
+    "wrong": [
+      { "hu": "Schlosser Imre", "en": "Imre Schlosser" },
+      { "hu": "Feldmann Gyula", "en": "Gyula Feldmann" },
+      { "hu": "Malaky Mihály", "en": "Mihály Malaky" }
+    ],
+    "why": { "hu": "Weinber később azt állította, hogy a levelet az MTK-tól kapta legépelve, és pénzt is kapott érte.", "en": "Weinber later claimed MTK had handed him the letter ready-typed and paid him to sign it." }
+  },
+  {
+    "year": 1917,
+    "scene": "y1917-warcup",
+    "q": { "hu": "Melyik serleget nyerte meg az FTC 1917 pünkösdvasárnapján a MAC legyőzésével?", "en": "Which trophy did the FTC win by beating MAC on Whit Sunday 1917?" },
+    "a": { "hu": "A Háborús serleget", "en": "The War Cup" },
+    "wrong": [
+      { "hu": "A Húsvéti Vaslabdát", "en": "The Easter Iron Ball" },
+      { "hu": "Az Auguszta serleget", "en": "The Auguszta Cup" },
+      { "hu": "A Húsvéti serleget", "en": "The Easter Cup" }
+    ],
+    "why": { "hu": "A MAC elleni fölényes győzelemmel a Háborús serleg a ferencvárosiaké lett – a gyenge év kiemelkedő sikere.", "en": "A comfortable win over MAC brought the War Cup to Ferencváros – the highlight of a poor league year." }
+  },
+  {
+    "year": 1917,
+    "scene": "y1917-fourth",
+    "q": { "hu": "Hányadik lett az FTC az 1916/17-es hadibajnokságban?", "en": "Where did the FTC finish in the 1916/17 war championship?" },
+    "a": { "hu": "Negyedik", "en": "Fourth" },
+    "wrong": [
+      { "hu": "Második", "en": "Second" },
+      { "hu": "Harmadik", "en": "Third" },
+      { "hu": "Ötödik", "en": "Fifth" }
+    ],
+    "why": { "hu": "A negyedik hely volt az FTC addigi legrosszabb helyezése: a bajnokságok kezdete óta először szorult le a dobogóról.", "en": "Fourth was the FTC's worst finish to date: the first time since the championship began that it missed the podium." }
+  }
+]

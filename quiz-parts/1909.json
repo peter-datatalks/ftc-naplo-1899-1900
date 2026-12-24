@@ -1,0 +1,26 @@
+[
+  {
+    "year": 1909,
+    "scene": "y1909-challenge",
+    "q": { "hu": "Melyik kupát nyerte meg az FTC 1909-ben Bécsben, elsőként a magyar csapatok közül nemzetközi kupát?", "en": "Which cup did the FTC win in Vienna in 1909, the first international cup won by a Hungarian team?" },
+    "a": { "hu": "A Challenge Cupot", "en": "The Challenge Cup" },
+    "wrong": [ { "hu": "Az Ezüstlabdát", "en": "The Silver Ball" }, { "hu": "A Corinthian-díjat", "en": "The Corinthian Trophy" }, { "hu": "A Brüll-serleget", "en": "The Brüll Cup" } ],
+    "why": { "hu": "Az FTC a Challenge Cup döntőjében 2:1-re legyőzte a Wiener SC-t; a döntőbe a Húsvéti-serleg megnyerésével jutott.", "en": "The FTC beat Wiener SC 2–1 in the Challenge Cup final, having qualified by winning the Easter Cup." }
+  },
+  {
+    "year": 1909,
+    "scene": "y1909-ground",
+    "q": { "hu": "Hol volt az a telek, amelyet a főváros 1909-ben átengedett az FTC új pályájának?", "en": "Where was the plot the city released for the FTC's new ground in 1909?" },
+    "a": { "hu": "Az Üllői út és a Hungária körút sarkán", "en": "On the corner of Üllői út and Hungária körút" },
+    "wrong": [ { "hu": "A Soroksári úton", "en": "On Soroksári út" }, { "hu": "A Margitszigeten", "en": "On Margaret Island" }, { "hu": "A Csömöri úton", "en": "On Csömöri út" } ],
+    "why": { "hu": "Június 25-én a pénzügyi bizottság az Üllői út és a Hungária körút sarkán lévő telek átengedéséről döntött, július 7-én a közgyűlés véglegesítette.", "en": "On 25 June the finance committee agreed to release the corner plot at Üllői út and Hungária körút; the assembly finalised it on 7 July." }
+  },
+  {
+    "year": 1909,
+    "scene": "y1909-champion",
+    "q": { "hu": "Melyik vidéki bajnokot verte 11:0-ra az FTC, hogy először Magyarország bajnoka legyen?", "en": "Which provincial champions did the FTC beat 11–0 to become Champions of Hungary for the first time?" },
+    "a": { "hu": "A Kassai AC-t", "en": "Kassai AC" },
+    "wrong": [ { "hu": "A Kaposvári AC-t", "en": "Kaposvári AC" }, { "hu": "A Győri ETO-t", "en": "Győri ETO" }, { "hu": "A Szegedi AK-t", "en": "Szegedi AK" } ],
+    "why": { "hu": "Október 3-án az FTC 11:0-ra (félidőben 5:0-ra) verte a Kassai AC-t – a lap szerint három gól lesről esett.", "en": "On 3 October the FTC beat Kassai AC 11–0 (5–0 at half-time) – three of the goals were offside, according to the paper." }
+  }
+]

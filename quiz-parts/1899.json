@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1899,
+    "scene": "founding",
+    "q": { "hu": "Melyik napon alakult meg hivatalosan a Ferencvárosi Torna Club?", "en": "On which day was the Ferencvárosi Torna Club officially founded?" },
+    "a": { "hu": "1899. május 3.", "en": "3 May 1899" },
+    "wrong": [
+      { "hu": "1899. április 15.", "en": "15 April 1899" },
+      { "hu": "1899. szeptember 16.", "en": "16 September 1899" },
+      { "hu": "1899. december 7.", "en": "7 December 1899" }
+    ],
+    "why": { "hu": "Az alakuló közgyűlést 1899. május 3-án tartották; a klub színei a fehér-zöld lettek, mert a piros-fehér már a BTC-é volt.", "en": "The founding general meeting was held on 3 May 1899; the club chose white-green, as red-white already belonged to BTC." }
+  },
+  {
+    "year": 1899,
+    "scene": "patrons",
+    "q": { "hu": "Kit nyertek meg elsőként az alapítók a klub támogatójának?", "en": "Who was the first supporter the founders won over for the club?" },
+    "a": { "hu": "Gráf József pékmestert", "en": "József Gráf, the master baker" },
+    "wrong": [
+      { "hu": "Dr. Springer Ferenc ügyvédet", "en": "Dr Ferenc Springer, the lawyer" },
+      { "hu": "Hermann László tanítót", "en": "László Hermann, the schoolteacher" },
+      { "hu": "Antony Tamás ácsmestert", "en": "Tamás Antony, the master carpenter" }
+    ],
+    "why": { "hu": "Gráf József maga mögé állította a Ferencvárosi Polgári Kör tagságának nagy részét, és mindig elsőként nyúlt a pénztárcájához.", "en": "József Gráf brought most of the Ferencváros Citizens' Circle with him and was always the first to reach for his wallet." }
+  },
+  {
+    "year": 1899,
+    "scene": "build",
+    "q": { "hu": "Hol vette birtokba az FTC az első sporttelepét 1899. szeptember 16-án?", "en": "Where did the FTC take possession of its first sports ground on 16 September 1899?" },
+    "a": { "hu": "A Soroksári úton", "en": "On Soroksári út" },
+    "wrong": [
+      { "hu": "A Mester utcában", "en": "On Mester utca" },
+      { "hu": "A Ráday utcában", "en": "On Ráday utca" },
+      { "hu": "A Bakáts téren", "en": "On Bakáts tér" }
+    ],
+    "why": { "hu": "A Soroksári úti pálya földmunkáit javarészt maguk a tagok végezték, a kerítést és az ülőhelyeket Antony Tamás ácsmester készítette.", "en": "The members did most of the earthworks on Soroksári út themselves; master carpenter Tamás Antony built the fence and the seats." }
+  }
+]

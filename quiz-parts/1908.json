@@ -1,0 +1,26 @@
+[
+  {
+    "year": 1908,
+    "scene": "y1908-easter",
+    "q": { "hu": "Milyen eredménnyel nyerte meg az FTC az MTK ellen a Húsvéti-serleg döntőjét 1908-ban?", "en": "By what score did the FTC beat MTK in the 1908 Easter Cup final?" },
+    "a": { "hu": "6:0", "en": "6–0" },
+    "wrong": [ { "hu": "3:1", "en": "3–1" }, { "hu": "2:1", "en": "2–1" }, { "hu": "5:2", "en": "5–2" } ],
+    "why": { "hu": "A húsvéthétfői döntő elsöprő FTC-győzelmet hozott: 6:0 (félidőben 4:0), és a csapat először lépett pályára keresztcsíkos mezben.", "en": "The Easter Monday final was a crushing FTC win: 6–0 (4–0 at half-time), and the team wore hooped shirts for the first time." }
+  },
+  {
+    "year": 1908,
+    "scene": "y1908-ground",
+    "q": { "hu": "Mit döntött a főváros 1908 júliusában az FTC pályakérelméről?", "en": "What did the city decide in July 1908 about the FTC's request for a ground?" },
+    "a": { "hu": "Hat évvel meghosszabbította a Soroksári úti szerződést", "en": "It extended the Soroksári út lease by six years" },
+    "wrong": [ { "hu": "Átengedte az Üllői úti telket", "en": "It released the Üllői út plot" }, { "hu": "Pályát adott a Margitszigeten", "en": "It granted a ground on Margaret Island" }, { "hu": "A Millenárist adta az FTC-nek", "en": "It handed the Millenáris over to the FTC" } ],
+    "why": { "hu": "A kinézett Üllői úti területet a főváros egyelőre nem engedte át, a Soroksári úti pálya szerződését viszont hat évvel meghosszabbította.", "en": "The city would not yet release the Üllői út plot, but it extended the lease on the Soroksári út ground by six years." }
+  },
+  {
+    "year": 1908,
+    "scene": "y1908-mtk",
+    "q": { "hu": "Melyik „csodagyerek” úszó MTK-hoz igazolása robbantotta ki a viszályt 1908-ban?", "en": "Which swimming \"wonder boy\" sparked the 1908 feud by moving to MTK?" },
+    "a": { "hu": "Toldi Ödön", "en": "Ödön Toldi" },
+    "wrong": [ { "hu": "Váczi Imre", "en": "Imre Váczi" }, { "hu": "Wenk János", "en": "János Wenk" }, { "hu": "Roller Sándor", "en": "Sándor Roller" } ],
+    "why": { "hu": "Az FTC professzionalizmussal vádolta Toldit és az MTK-t; a viszály odáig fajult, hogy a sporttársadalom két táborra szakadt.", "en": "The FTC accused Toldi and MTK of professionalism; the feud grew until Hungarian sport split into two camps." }
+  }
+]

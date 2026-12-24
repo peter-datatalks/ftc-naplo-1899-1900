@@ -1,0 +1,26 @@
+[
+  {
+    "year": 1907,
+    "scene": "y1907-title",
+    "q": { "hu": "Milyen eredménnyel ért véget az 1907. május 26-i FTC–MTK meccs, amely bajnoki címet hozott az FTC-nek?", "en": "What was the score of the FTC v MTK match on 26 May 1907 that won the FTC the title?" },
+    "a": { "hu": "2:2", "en": "2–2" },
+    "wrong": [ { "hu": "3:1", "en": "3–1" }, { "hu": "1:0", "en": "1–0" }, { "hu": "0:0", "en": "0–0" } ],
+    "why": { "hu": "Az FTC-nek a döntetlen is elég volt: óvatos, védekező játékkal 2:2-t ért el, és megnyerte az 1906/07. évi bajnokságot.", "en": "A draw was enough for the FTC: playing cautiously, it drew 2–2 and won the 1906/07 championship." }
+  },
+  {
+    "year": 1907,
+    "scene": "y1907-rapid",
+    "q": { "hu": "Melyik bécsi zöld-fehér csapattal játszott először az FTC 1907. szeptember 1-jén?", "en": "Which green-and-white Vienna club did the FTC play for the first time on 1 September 1907?" },
+    "a": { "hu": "A Rapiddal", "en": "Rapid" },
+    "wrong": [ { "hu": "A Wiener SC-vel", "en": "Wiener SC" }, { "hu": "A Viennával", "en": "Vienna" }, { "hu": "A Cricketerekkel", "en": "The Cricketers" } ],
+    "why": { "hu": "Az FTC 3:0-ra nyerte az első FTC–Rapid mérkőzést, amelyet később még nagyon sok követett.", "en": "The FTC won the first FTC v Rapid match 3–0 – the first of very many." }
+  },
+  {
+    "year": 1907,
+    "scene": "y1907-medals",
+    "q": { "hu": "Miért nem készültek el időben a bajnoki érmek 1907 februárjában?", "en": "Why were the championship medals not ready in time in February 1907?" },
+    "a": { "hu": "Megrepedt az öntésükhöz használt acélforma", "en": "The steel mould used to cast them cracked" },
+    "wrong": [ { "hu": "Elfogyott a szövetség pénze", "en": "The federation ran out of money" }, { "hu": "Késett az ezüst Bécsből", "en": "The silver arrived late from Vienna" }, { "hu": "Megbetegedett a vésnök", "en": "The engraver fell ill" } ],
+    "why": { "hu": "Az acélforma megrepedt; az 1901 és 1905 között nyert bajnoki érmeket végül 1907. június 28-án adták át.", "en": "The steel mould cracked; the championship medals won from 1901 to 1905 were finally handed out on 28 June 1907." }
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "year": 1906,
+    "scene": "y1906-schlosser",
+    "q": { "hu": "Hány éves volt Schlosser Imre, amikor 1906 februárjában bemutatkozott az FTC első csapatában?", "en": "How old was Imre Schlosser when he made his FTC first-team debut in February 1906?" },
+    "a": { "hu": "Alig 16 éves", "en": "Barely 16" },
+    "wrong": [ { "hu": "14 éves", "en": "14" }, { "hu": "18 éves", "en": "18" }, { "hu": "20 éves", "en": "20" } ],
+    "why": { "hu": "Az alig 16 éves Schlosser lámpalázzal játszott a Postás ellen, de októberben már a válogatottban szerepelt Prágában.", "en": "The barely 16-year-old Schlosser had stage fright against Postás, yet by October he was playing for Hungary in Prague." }
+  },
+  {
+    "year": 1906,
+    "scene": "y1906-silverball",
+    "q": { "hu": "Hogyan nyerte el az FTC 1906-ban harmadszor az Ezüstlabdát?", "en": "How did the FTC win the Silver Ball for the third time in 1906?" },
+    "a": { "hu": "A Postás nem állt ki az újrajátszásra", "en": "Postás did not turn up for the replay" },
+    "wrong": [ { "hu": "1:0-ra verte a Postást az újrajátszáson", "en": "It beat Postás 1–0 in the replay" }, { "hu": "Sorsolás döntött az 1:1 után", "en": "Lots were drawn after the 1–1 draw" }, { "hu": "4:1-re legyőzte a BTC-t a döntőben", "en": "It beat BTC 4–1 in the final" } ],
+    "why": { "hu": "A június 10-i döntő 1:1 lett, a június 24-re kiírt új döntőre azonban a Postás nem állt ki, így az Ezüstlabda az FTC-é lett.", "en": "The 10 June final ended 1–1, but Postás did not turn up for the new final on 24 June, so the Silver Ball went to the FTC." }
+  },
+  {
+    "year": 1906,
+    "scene": "y1906-manglitz",
+    "q": { "hu": "Ki szerezte az FTC első egyéni magyar bajnoki címét 1906-ban, 30 km-es gyaloglásban?", "en": "Who won the FTC's first individual Hungarian title, in the 30 km walk in 1906?" },
+    "a": { "hu": "Manglitz Ferenc", "en": "Ferenc Manglitz" },
+    "wrong": [ { "hu": "Schlosser Imre", "en": "Imre Schlosser" }, { "hu": "Váczi Imre", "en": "Imre Váczi" }, { "hu": "Gorszky Tivadar", "en": "Tivadar Gorszky" } ],
+    "why": { "hu": "Az FTC hátvédje, Manglitz Ferenc Aradon csaknem 36 perc előnnyel nyerte a 30 km-es gyaloglást.", "en": "Ferenc Manglitz, the FTC full-back, won the 30 km walk in Arad by almost 36 minutes." }
+  }
+]

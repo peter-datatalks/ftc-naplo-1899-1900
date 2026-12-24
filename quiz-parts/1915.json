@@ -1,0 +1,38 @@
+[
+  {
+    "year": 1915,
+    "scene": "y1915-lakatos",
+    "q": { "hu": "Milyen néven írtak a lapok 1915-ben Schlosser Imréről?", "en": "Under what name did the papers print Imre Schlosser in 1915?" },
+    "a": { "hu": "Lakatos", "en": "Lakatos" },
+    "wrong": [
+      { "hu": "Frigyes", "en": "Frigyes" },
+      { "hu": "Virág", "en": "Virág" },
+      { "hu": "Földes", "en": "Földes" }
+    ],
+    "why": { "hu": "A lapok magyarosították a neveket: Schlosserből Lakatos lett, aki a TTC elleni 9:0-n négy gólt lőtt.", "en": "The papers Magyarised names: Schlosser became Lakatos, who scored four in the 9–0 win over TTC." }
+  },
+  {
+    "year": 1915,
+    "scene": "y1915-mtk",
+    "q": { "hu": "Melyik tavaszi háborús sorozatot nyerte meg az FTC 1915-ben?", "en": "Which wartime spring competition did the FTC win in 1915?" },
+    "a": { "hu": "A Hadi kupát (Amatőr liga)", "en": "The War Cup (Amateur League)" },
+    "wrong": [
+      { "hu": "A Húsvéti serleget", "en": "The Easter Cup" },
+      { "hu": "Az Auguszta serleget", "en": "The Auguszta Cup" },
+      { "hu": "A Vaspajzs serleget", "en": "The Iron Shield Cup" }
+    ],
+    "why": { "hu": "A Fővárosi TK elleni 8:0-val az FTC megnyerte a Hadi kupát, és nem hivatalosan visszavette a címet az MTK-tól.", "en": "With an 8–0 win over Fővárosi TK the FTC won the War Cup and, if not officially, took the title back from MTK." }
+  },
+  {
+    "year": 1915,
+    "scene": "y1915-schlosser",
+    "q": { "hu": "Melyik klubhoz igazolt át Schlosser Imre 1915 decemberében?", "en": "Which club did Imre Schlosser move to in December 1915?" },
+    "a": { "hu": "MTK", "en": "MTK" },
+    "wrong": [
+      { "hu": "BTC", "en": "BTC" },
+      { "hu": "MAC", "en": "MAC" },
+      { "hu": "TTC", "en": "TTC" }
+    ],
+    "why": { "hu": "Egy jegy miatti sértődés után Schlosser az MTK-ba lépett; az átigazolás december 15-én vált hivatalossá.", "en": "After taking offence over a ticket, Schlosser joined MTK; the transfer became official on 15 December." }
+  }
+]
