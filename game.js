@@ -113,6 +113,85 @@
   };
   const nextLabel = (e, n) => e.next ? T(e.next) : `${esc(u('onTo'))} ${T(n.num)} – ${n.year} →`;
 
+  // ── Title-page slideshow of the diary's best-known photos ──
+  const slideAct = sl => ACTS.findIndex(a => a.year === sl.year);
+  function slideshowHTML() {
+    if (typeof SLIDES === 'undefined' || !SLIDES.length) return '';
+    return `
+      <section class="slides" aria-roledescription="carousel" aria-label="${esc(u('slidesLabel'))}" tabindex="0">
+        <h2 class="slides-h">${esc(u('slidesH'))}</h2>
+        <div class="slides-frame">
+          ${SLIDES.map((sl, i) => `
+          <figure class="slide${i === 0 ? ' on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${SLIDES.length}"${i === 0 ? '' : ' aria-hidden="true"'}>
+            <div class="slide-img"><img src="${esc(sl.src)}" alt="${T(sl.alt)}" ${i < 2 ? '' : 'loading="lazy" '}decoding="async"></div>
+            <figcaption>
+              <span class="slide-year">${sl.year}</span>
+              <span class="slide-text">${T(sl.caption)}</span>
+              <span class="slide-foot"><span class="credit">${esc(u('photoCredit'))}</span>${slideAct(sl) >= 0 ? `<button class="linkish" type="button" data-slide-act="${slideAct(sl)}" tabindex="${i === 0 ? 0 : -1}">${esc(u('slidePlayYear'))}</button>` : ''}</span>
+            </figcaption>
+          </figure>`).join('')}
+          <button class="slide-nav prev" type="button" aria-label="${esc(u('slidePrev'))}">‹</button>
+          <button class="slide-nav next" type="button" aria-label="${esc(u('slideNext'))}">›</button>
+        </div>
+        <div class="slide-ctrl">
+          <button class="slide-pause" type="button" aria-label="${esc(u('slidePause'))}">❚❚</button>
+          <div class="slide-dots">${SLIDES.map((sl, i) => `<button type="button" class="dot${i === 0 ? ' on' : ''}" data-dot="${i}" aria-label="${esc(u('slideGo').replace('{n}', i + 1))} · ${sl.year}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>
+        </div>
+      </section>`;
+  }
+
+  // Wires the slideshow: autoplay (off when reduced motion is set), pause on hover/focus, arrow keys, swipe.
+  function initSlideshow() {
+    const root = $('.slides');
+    if (!root) return () => {};
+    const slides = $$('.slide', root), dots = $$('.dot', root), pauseBtn = $('.slide-pause', root);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, timer = null, paused = reduce, hold = false;
+    const show = n => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((el, k) => {
+        el.classList.toggle('on', k === i);
+        if (k === i) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
+        $$('button', el).forEach(b => { b.tabIndex = k === i ? 0 : -1; });
+      });
+      dots.forEach((d, k) => { d.classList.toggle('on', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      const nxt = slides[(i + 1) % slides.length].querySelector('img');
+      if (nxt) nxt.loading = 'eager';
+    };
+    const tick = () => { clearInterval(timer); timer = null; if (!paused && !hold) timer = setInterval(() => show(i + 1), 6000); };
+    const setPaused = p => {
+      paused = p;
+      pauseBtn.textContent = p ? '▶' : '❚❚';
+      pauseBtn.setAttribute('aria-label', u(p ? 'slidePlay' : 'slidePause'));
+      root.setAttribute('aria-live', p ? 'polite' : 'off');
+      tick();
+    };
+    $('.prev', root).onclick = () => { show(i - 1); tick(); };
+    $('.next', root).onclick = () => { show(i + 1); tick(); };
+    dots.forEach(d => { d.onclick = () => { show(+d.dataset.dot); tick(); }; });
+    pauseBtn.onclick = () => setPaused(!paused);
+    $$('[data-slide-act]', root).forEach(b => { b.onclick = () => startAct(+b.dataset.slideAct); });
+    root.onkeydown = e => {
+      if (e.key === 'ArrowLeft') { show(i - 1); tick(); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { show(i + 1); tick(); e.preventDefault(); }
+    };
+    const holdOn = () => { hold = true; tick(); }, holdOff = () => { hold = false; tick(); };
+    root.addEventListener('mouseenter', holdOn);
+    root.addEventListener('mouseleave', holdOff);
+    root.addEventListener('focusin', holdOn);
+    root.addEventListener('focusout', e => { if (!root.contains(e.relatedTarget)) holdOff(); });
+    let x0 = null;
+    const frame = $('.slides-frame', root);
+    frame.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    frame.addEventListener('touchend', e => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); tick(); }
+    });
+    setPaused(paused);
+    return () => clearInterval(timer);
+  }
+
   function renderTitle() {
     $('#page').innerHTML = `
       <section class="cover">
@@ -122,6 +201,7 @@
         <div class="cover-sub">${esc(u('subtitle'))}</div>
         <div class="ribbon" aria-hidden="true"><i></i><i></i></div>
         <p class="cover-intro">${esc(u('intro'))}</p>
+        ${slideshowHTML()}
         <h2 class="acts-h">${esc(u('chooseAct'))}</h2>
         <div class="acts">${ACTS.map((a, i) => `${i > 0 && a.year > ACTS[i - 1].year + 1 ? `<div class="act-gap">${gapNote(ACTS[i - 1], a)}</div>` : ''}
           <article class="act-card">
@@ -142,6 +222,7 @@
       </section>`;
     $$('[data-start]').forEach(b => b.onclick = () => startAct(+b.dataset.start));
     $$('[data-cont]').forEach(b => b.onclick = () => go('scene'));
+    cleanup = initSlideshow();
   }
 
   function renderScene() {
